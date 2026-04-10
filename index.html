@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viviana Caro — Acoustic States of Consciousness</title>
+  <meta name="description" content="Sonic Protocols · Altered States · Neuroaesthetics of consciousness through sound." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --violet:#8B5CF6; --cyan:#06B6D4; --emerald:#10B981;
+      --neutral:#a3a3a3; --border:rgba(255,255,255,0.07);
+      --glass:rgba(10,10,10,0.72);
+      --ease:cubic-bezier(0.23,1,0.32,1);
+      --serif:'Instrument Serif',serif; --sans:'Inter',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px}
+    body{background:#030303;color:#fff;font-family:var(--sans);font-weight:400;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    ::selection{background:var(--violet);color:#fff}
+    a{text-decoration:none;color:inherit;cursor:pointer}
+    button{cursor:pointer;font-family:var(--sans);border:none;background:none;color:inherit}
+    ul{list-style:none}
+    input,textarea,select{font-family:var(--sans);font-size:.95rem;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;color:#fff;padding:.85rem 1.1rem;width:100%;outline:none;transition:border-color 300ms var(--ease);appearance:none;-webkit-appearance:none}
+    input::placeholder,textarea::placeholder{color:#525252}
+    input:focus,textarea:focus,select:focus{border-color:rgba(139,92,246,.5)}
+
+    /* ── PAGE ROUTING ── */
+    .page{display:none}
+    .page.active{display:block;animation:pageFadeIn .55s var(--ease) both}
+    @keyframes pageFadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ── SCROLL REVEAL ── */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity 800ms var(--ease),transform 800ms var(--ease)}
+    .reveal.in{opacity:1;transform:translateY(0)}
+    .d1{transition-delay:.08s}.d2{transition-delay:.18s}.d3{transition-delay:.3s}.d4{transition-delay:.44s}.d5{transition-delay:.58s}
+
+    /* ── NAV ── */
+    #mainNav{
+      position:fixed;top:1.5rem;left:50%;transform:translateX(-50%);
+      width:95%;max-width:860px;
+      background:rgba(10,10,10,0.75);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:9999px;
+      backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      padding:6px 6px 6px 20px;
+      display:flex;align-items:center;justify-content:space-between;
+      z-index:200;gap:.5rem;
+      /* single contained element — no overflow bleed */
+      isolation:isolate;
+    }
+    .nav-left{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+    .nav-logo{font-family:var(--serif);font-style:italic;font-size:.95rem;letter-spacing:-.01em;white-space:nowrap;color:#fff;transition:opacity 300ms var(--ease)}
+    .nav-logo:hover{opacity:.65}
+    .nav-home-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid rgba(139,92,246,.35);border-radius:50%;color:#a78bfa;flex-shrink:0;transition:color 250ms,border-color 250ms,background 250ms;background:rgba(139,92,246,.08)}
+    .nav-home-icon:hover{color:#c4b5fd;border-color:rgba(139,92,246,.65);background:rgba(139,92,246,.18)}
+    .nav-home-icon svg{width:12px;height:12px;display:block}
+    .nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:center}
+    .nav-links a{font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:#a3a3a3;padding:6px 10px;border-radius:9999px;white-space:nowrap;transition:color 200ms,background 200ms}
+    .nav-links a:hover,.nav-links a.active-link{color:#fff;background:rgba(255,255,255,.07)}
+    /* Solid white CTA — Synapse spec: White bg, black text, rounded-full */
+    .nav-cta{background:#ffffff;color:#030303;font-size:11px;font-weight:600;letter-spacing:.04em;border-radius:9999px;padding:8px 18px;white-space:nowrap;flex-shrink:0;display:inline-block;transition:opacity 200ms,transform 200ms}
+    .nav-cta:hover{opacity:.88;transform:scale(.97)}
+    @media(max-width:860px){.nav-links{display:none}}
+    @media(max-width:480px){.nav-logo{font-size:.82rem}}
+
+    /* ── SHARED ── */
+    .section-tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--violet);border:1px solid rgba(139,92,246,.25);border-radius:9999px;padding:.28rem .9rem;background:rgba(139,92,246,.06)}
+    .section-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:400;line-height:1.1;letter-spacing:-.03em;margin-top:.9rem}
+    .section-title em{font-style:italic}
+    .section-sub{font-size:1rem;font-weight:300;color:var(--neutral);line-height:1.75;margin-top:.9rem}
+    .page-wrap{max-width:1200px;margin:0 auto;padding:clamp(7rem,12vw,10rem) clamp(1.5rem,5vw,4rem) clamp(4rem,8vw,7rem)}
+    .page-wrap-narrow{max-width:720px;margin:0 auto;padding:clamp(7rem,12vw,10rem) clamp(1.5rem,5vw,3rem) clamp(4rem,8vw,7rem)}
+
+    /* ── SHINY BUTTON ── */
+    .shiny-wrap{position:relative;display:inline-block;border-radius:9999px;padding:1px;overflow:hidden}
+    .shiny-wrap::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0%,#8B5CF6 40%,#06B6D4 50%,transparent 60%);width:200%;height:200%;top:-50%;left:-50%;animation:spin-border 4s linear infinite}
+    @keyframes spin-border{to{transform:rotate(360deg)}}
+    .shiny-inner{position:relative;z-index:1;background:#0a0a0a;color:#fff;font-size:12px;font-weight:600;letter-spacing:.05em;padding:.85rem 2rem;border-radius:9999px;display:block;transition:background 250ms;white-space:nowrap}
+    .shiny-wrap:hover .shiny-inner{background:#141414}
+    .btn-ghost{font-size:12px;font-weight:400;color:var(--neutral);border:1px solid rgba(255,255,255,.1);border-radius:9999px;padding:.85rem 1.8rem;display:inline-block;transition:color 250ms,border-color 250ms;white-space:nowrap}
+    .btn-ghost:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+
+    /* ── SHIMMER ── */
+    .shimmer{background:linear-gradient(90deg,#a78bfa 0%,#fff 38%,#fff 55%,#22d3ee 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer-move 4s linear infinite}
+    @keyframes shimmer-move{from{background-position:200% center}to{background-position:-200% center}}
+
+    /* ── ORBS ── */
+    .orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .orb{position:absolute;border-radius:50%;filter:blur(80px)}
+    .orb-a{width:400px;height:400px;background:rgba(139,92,246,.18);top:2%;right:-8%;animation:fl1 12s ease-in-out infinite}
+    .orb-b{width:320px;height:320px;background:rgba(6,182,212,.13);bottom:8%;left:-6%;animation:fl2 9s ease-in-out infinite}
+    .orb-c{width:220px;height:220px;background:rgba(139,92,246,.1);bottom:22%;right:14%;animation:fl3 15s ease-in-out infinite}
+    @keyframes fl1{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-22px) scale(1.05)}}
+    @keyframes fl2{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-16px) scale(1.04)}}
+    @keyframes fl3{0%,100%{transform:translateY(0) scale(1)}33%{transform:translateY(-18px) scale(1.06)}66%{transform:translateY(10px) scale(.97)}}
+
+    /* ══════════ HOME ══════════ */
+    #hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 1.5rem 6rem;overflow:hidden}
+    #hero::before{content:'';position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(139,92,246,.26) 0%,transparent 65%);filter:blur(30px);pointer-events:none}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--neutral);border:1px solid var(--border);border-radius:9999px;padding:.38rem 1rem;background:rgba(255,255,255,.03);margin-bottom:2.5rem;position:relative;z-index:1}
+    .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);animation:blink 2.5s ease-in-out infinite}
+    @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,.6)}50%{opacity:.7;box-shadow:0 0 0 5px rgba(16,185,129,0)}}
+    .hero-title{font-family:var(--serif);font-size:clamp(3.2rem,8vw,7.5rem);line-height:.94;letter-spacing:-.03em;font-weight:400;position:relative;z-index:1;margin-bottom:1.8rem}
+    .hero-title em{font-style:italic}
+    .hero-tagline{max-width:540px;margin:0 auto .9rem;font-size:.88rem;font-weight:300;letter-spacing:.04em;line-height:1.7;color:rgba(255,255,255,.45);position:relative;z-index:1;text-transform:none}
+    .hero-sub{max-width:520px;margin:0 auto 2.8rem;font-size:1.1rem;font-weight:300;line-height:1.75;color:var(--neutral);position:relative;z-index:1}
+    .hero-actions{display:flex;align-items:center;gap:1.2rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+
+    /* Prompting Consciousness */
+    #prompting{padding:clamp(5rem,10vw,8rem) clamp(1.5rem,5vw,4rem);max-width:1100px;margin:0 auto}
+    .prompting-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem;align-items:start}
+    @media(max-width:860px){.prompting-layout{grid-template-columns:1fr;gap:3rem}}
+    .prompting-body{font-size:.98rem;font-weight:300;line-height:1.82;color:var(--neutral);margin-top:1.2rem}
+    .exp-list{margin-top:1.8rem;display:flex;flex-direction:column;gap:.65rem}
+    .exp-item{display:flex;align-items:baseline;gap:.7rem;font-size:.92rem;font-weight:300;color:#d4d4d4}
+    .exp-item::before{content:'—';color:var(--violet);font-size:.75rem;flex-shrink:0}
+    .prompting-cta{margin-top:2.2rem}
+    .ide-window{background:rgba(8,8,8,.85);border:1px solid rgba(255,255,255,.09);border-radius:1.4rem;overflow:hidden;backdrop-filter:blur(16px)}
+    .ide-toolbar{display:flex;align-items:center;gap:.6rem;padding:.9rem 1.3rem;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+    .win-dot{width:11px;height:11px;border-radius:50%}
+    .wd-r{background:rgba(255,95,87,.4)}.wd-y{background:rgba(255,189,46,.4)}.wd-g{background:rgba(40,201,64,.4)}
+    .ide-filename{flex:1;text-align:center;font-size:11px;font-family:'Courier New',monospace;color:#525252;letter-spacing:.04em}
+    .ide-copy{font-size:11px;color:#525252;padding:.2rem .5rem;border-radius:4px;transition:color 200ms,background 200ms}
+    .ide-copy:hover{color:#fff;background:rgba(255,255,255,.05)}
+    .ide-code{padding:1.5rem 1.7rem;font-family:'Courier New',monospace;font-size:.8rem;line-height:2;overflow-x:auto}
+    .cv{color:#c084fc}.cc{color:#22d3ee}.ce{color:#34d399}.cg{color:#525252}.cw{color:#f1f5f9}.co{color:#fb923c}
+    .ide-after{margin-top:1.1rem;font-size:.87rem;font-weight:300;color:#525252;font-style:normal;line-height:1.6;text-align:center;padding:0 .5rem}
+
+    /* ══════════ RESEARCH ══════════ */
+    .research-header{text-align:center;margin-bottom:4rem}
+    .research-header .section-title{font-size:clamp(2rem,4.5vw,3.5rem);max-width:700px;margin:.8rem auto 0}
+    .research-intro{max-width:680px;margin:1.5rem auto 0;font-size:1.05rem;font-weight:300;line-height:1.82;color:var(--neutral)}
+    .research-quote{max-width:760px;margin:4rem auto 0;padding:2.5rem;border:1px solid rgba(139,92,246,.18);border-radius:1.5rem;background:rgba(139,92,246,.04);font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.5vw,1.5rem);line-height:1.5;color:rgba(255,255,255,.8);text-align:center;letter-spacing:-.01em}
+    .research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.5rem}
+    @media(max-width:860px){.research-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.research-grid{grid-template-columns:1fr}}
+    .r-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:1.5rem;padding:2.2rem;transition:transform 550ms var(--ease),border-color 350ms,box-shadow 350ms,background 350ms;cursor:default;opacity:0;transform:translateY(30px)}
+    .r-card.in{opacity:1;transform:translateY(0)}
+    .r-card:hover{transform:translateY(-10px);border-color:rgba(139,92,246,.28);background:rgba(255,255,255,.04);box-shadow:0 0 20px -10px rgba(139,92,246,.4)}
+    .r-card-num{font-size:9px;text-transform:uppercase;letter-spacing:.3em;color:#404040;margin-bottom:1.4rem;font-family:'Courier New',monospace}
+    .r-card-title{font-family:var(--serif);font-size:1.3rem;font-weight:400;letter-spacing:-.02em;line-height:1.15;margin-bottom:.8rem}
+    .r-card-title em{font-style:italic}
+    .r-card-body{font-size:.9rem;font-weight:300;line-height:1.8;color:#737373}
+
+    /* ══════════ ABOUT ══════════ */
+    .about-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:5rem;align-items:start}
+    @media(max-width:760px){.about-layout{grid-template-columns:1fr;gap:3rem}}
+    .about-img-placeholder{aspect-ratio:3/4;border-radius:1.5rem;background:linear-gradient(135deg,rgba(139,92,246,.12) 0%,rgba(6,182,212,.08) 100%);border:1px solid rgba(139,92,246,.15);display:flex;align-items:center;justify-content:center;color:#404040;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+    .about-right .section-title{margin-top:0}
+    .about-text{font-size:1rem;font-weight:300;line-height:1.85;color:var(--neutral);margin-top:1.2rem}
+    .about-text+.about-text{margin-top:1rem}
+    .about-values{margin-top:2.2rem;display:flex;flex-direction:column;gap:.7rem}
+    .about-val{display:flex;align-items:baseline;gap:.7rem;font-size:.92rem;font-weight:300;color:#d4d4d4}
+    .about-val::before{content:'✦';color:var(--violet);font-size:.65rem;flex-shrink:0}
+
+    /* ══════════ PRIVATE SESSIONS ══════════ */
+    .sessions-hero{text-align:center;margin-bottom:4.5rem}
+    .sessions-hero .section-title{font-size:clamp(2.2rem,5vw,4rem);max-width:580px;margin:.8rem auto 0}
+    .sessions-hero .section-sub{max-width:480px;margin:1rem auto 0}
+    .sessions-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:3rem}
+    @media(max-width:600px){.sessions-grid{grid-template-columns:1fr}}
+    .sess-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:1.4rem;padding:2rem}
+    .sess-card-label{font-size:9px;text-transform:uppercase;letter-spacing:.3em;color:var(--violet);margin-bottom:.7rem}
+    .sess-card-title{font-family:var(--serif);font-size:1.2rem;font-weight:400;letter-spacing:-.02em;margin-bottom:.6rem}
+    .sess-card-body{font-size:.9rem;font-weight:300;line-height:1.8;color:#737373}
+    .sessions-book{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid rgba(139,92,246,.2);border-radius:1.5rem;padding:3rem 2rem;background:rgba(139,92,246,.04)}
+    .sessions-book h3{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:400;letter-spacing:-.02em;margin-bottom:.8rem}
+    .sessions-book p{font-size:.95rem;font-weight:300;color:var(--neutral);margin-bottom:2rem;line-height:1.7;max-width:400px}
+
+    /* ══════════ PUBLIC EVENTS ══════════ */
+    .events-header{text-align:center;margin-bottom:4rem}
+    .events-header .section-title{font-size:clamp(2.2rem,5vw,4rem);max-width:600px;margin:.8rem auto 0}
+    .events-header .section-sub{max-width:480px;margin:1rem auto 0}
+    .event-formats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:3.5rem}
+    @media(max-width:720px){.event-formats{grid-template-columns:1fr}}
+    .fmt-card{border:1px solid var(--border);border-radius:1.4rem;padding:2rem;background:rgba(255,255,255,.02)}
+    .fmt-icon{font-size:1.6rem;margin-bottom:1rem}
+    .fmt-title{font-family:var(--serif);font-size:1.15rem;font-weight:400;letter-spacing:-.02em;margin-bottom:.6rem}
+    .fmt-body{font-size:.9rem;font-weight:300;line-height:1.8;color:#737373}
+    .upcoming-block{border:1px solid rgba(255,255,255,.05);border-radius:1.5rem;padding:3rem 2rem;text-align:center;background:rgba(255,255,255,.015)}
+    .upcoming-block h3{font-family:var(--serif);font-size:1.6rem;font-weight:400;margin-bottom:.8rem}
+    .upcoming-block p{font-size:.95rem;font-weight:300;color:var(--neutral);margin-bottom:1.8rem;line-height:1.7}
+    .subscribe-row{display:flex;gap:.7rem;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+    .subscribe-row input{flex:1;min-width:200px;border-radius:9999px;padding:.75rem 1.2rem}
+
+    /* ══════════ CONTACT ══════════ */
+    .contact-header{text-align:center;margin-bottom:3.5rem}
+    .contact-header .section-title{font-size:clamp(2rem,4.5vw,3.5rem);max-width:520px;margin:.8rem auto 0}
+    .contact-header .section-sub{max-width:460px;margin:1rem auto 0}
+    .contact-form-wrap{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:1.8rem;padding:clamp(2rem,4vw,3rem)}
+    .form-row{margin-bottom:1.2rem}
+    .form-row label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:#525252;margin-bottom:.5rem}
+    .form-row select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23525252' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem}
+    .form-row select option{background:#0a0a0a;color:#fff}
+    .form-row textarea{resize:vertical;min-height:120px}
+    .form-submit{width:100%;margin-top:.5rem;display:flex;justify-content:center}
+    .form-status{display:none;text-align:center;font-size:.9rem;font-weight:300;color:var(--emerald);margin-top:1.2rem;padding:1rem;border:1px solid rgba(16,185,129,.2);border-radius:12px;background:rgba(16,185,129,.05)}
+    .form-status.visible{display:block}
+
+    /* ══════════ FOOTER ══════════ */
+    footer{background:#050505;border-top:1px solid rgba(255,255,255,.05);padding:1.1rem clamp(1.2rem,4vw,3.5rem)}
+    .footer-line{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:nowrap;height:36px}
+    .footer-brand-name{font-family:var(--serif);font-style:italic;font-size:.88rem;font-weight:400;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0;color:#737373}
+    /* footer-nav-row removed per design */
+    .footer-right{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+    .social-links{display:flex;gap:.4rem;align-items:center}
+    /* emerald social icons */
+    .social-link{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid rgba(16,185,129,.28);border-radius:8px;color:#10B981;background:rgba(16,185,129,.06);transition:color 250ms var(--ease),border-color 250ms var(--ease),background 250ms var(--ease),box-shadow 250ms var(--ease)}
+    .social-link:hover{color:#34d399;border-color:rgba(16,185,129,.6);background:rgba(16,185,129,.15);box-shadow:0 0 14px -4px rgba(16,185,129,.4)}
+    .social-link svg{width:14px;height:14px}
+    .footer-copy{font-size:9.5px;color:#404040;letter-spacing:.03em;white-space:nowrap}
+
+    /* ══════════ SCROLL-TO-TOP + BACK ══════════ */
+    .fab-group{position:fixed;bottom:1.8rem;right:1.8rem;display:flex;flex-direction:column;gap:.55rem;z-index:190}
+    .fab{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(10,10,10,.8);backdrop-filter:blur(12px);color:#737373;cursor:pointer;transition:color 250ms,border-color 250ms,background 250ms,transform 200ms;opacity:0;pointer-events:none;transform:translateY(6px)}
+    .fab.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .fab:hover{color:#fff;border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.12)}
+    .fab svg{width:14px;height:14px}
+
+
+    /* ══════════ CONSULTANCY ══════════ */
+    .consult-hero{text-align:center;margin-bottom:4rem}
+    .consult-hero .section-title{font-size:clamp(2.2rem,5vw,4rem);max-width:640px;margin:.8rem auto 0}
+    .consult-hero .section-sub{max-width:540px;margin:1rem auto 0}
+    .consult-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-bottom:3rem}
+    @media(max-width:640px){.consult-grid{grid-template-columns:1fr}}
+    .consult-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:1.5rem;padding:2.2rem;transition:transform 500ms var(--ease),border-color 350ms,box-shadow 350ms,background 350ms;opacity:0;transform:translateY(30px)}
+    .consult-card.in{opacity:1;transform:translateY(0)}
+    .consult-card:hover{transform:translateY(-8px);border-color:rgba(139,92,246,.28);background:rgba(255,255,255,.04);box-shadow:0 0 20px -10px rgba(139,92,246,.4)}
+    .consult-card-icon{font-size:1.5rem;margin-bottom:1.1rem}
+    .consult-card-title{font-family:var(--serif);font-size:1.25rem;font-weight:400;letter-spacing:-.02em;margin-bottom:.6rem;line-height:1.2}
+    .consult-card-body{font-size:.9rem;font-weight:300;line-height:1.8;color:#737373}
+    .consult-cta{border:1px solid rgba(139,92,246,.2);border-radius:1.5rem;padding:3rem 2rem;text-align:center;background:rgba(139,92,246,.04)}
+    .consult-cta h3{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:400;letter-spacing:-.02em;margin-bottom:.8rem}
+    .consult-cta p{font-size:.95rem;font-weight:300;color:var(--neutral);margin-bottom:2rem;line-height:1.7;max-width:480px;margin-left:auto;margin-right:auto}
+    .consult-cta .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+    /* ══════════ ABOUT DEGREES ══════════ */
+    .about-academic{margin-top:2.2rem}
+    .about-degrees{display:flex;flex-direction:column;gap:.9rem;padding:0}
+    .about-degree{display:flex;flex-direction:column;gap:.2rem;padding:.85rem 1.1rem;border:1px solid rgba(255,255,255,.05);border-radius:.85rem;background:rgba(255,255,255,.015)}
+    .deg-title{font-size:.92rem;font-weight:400;color:#d4d4d4;letter-spacing:-.01em}
+    .deg-info{font-size:.82rem;font-weight:300;color:#525252;line-height:1.5}
+    .deg-info em{font-style:italic;color:#737373}
+
+    /* ══════════ EVENTS IMAGE SLOTS ══════════ */
+    .event-img-slot{aspect-ratio:16/9;border-radius:.9rem;background:rgba(255,255,255,.025);border:1px dashed rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+    .event-img-label{font-size:9px;text-transform:uppercase;letter-spacing:.2em;color:#404040}
+    .fmt-card-body{padding-top:.3rem}
+    .events-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    @media(max-width:640px){.events-gallery{grid-template-columns:1fr 1fr}}
+    .gallery-slot{aspect-ratio:4/3;border-radius:1rem;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center}
+
+    /* ══════════ CURSOR ══════════ */
+    .cursor{width:9px;height:9px;border-radius:50%;background:var(--violet);position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform 120ms var(--ease)}
+    .cursor-ring{width:34px;height:34px;border-radius:50%;border:1px solid rgba(139,92,246,.38);position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 450ms var(--ease)}
+    @media(hover:none){.cursor,.cursor-ring{display:none}}
+    ::-webkit-scrollbar{width:3px}
+    ::-webkit-scrollbar-track{background:#030303}
+    ::-webkit-scrollbar-thumb{background:rgba(139,92,246,.45);border-radius:2px}
+
+    /* ══════════ METRICS TICKER ══════════ */
+    .ticker-strip{width:100%;height:60px;background:rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);overflow:hidden;display:flex;align-items:center;position:relative;z-index:1}
+    .ticker-inner{display:flex;align-items:center;white-space:nowrap;animation:ticker 90s linear infinite;will-change:transform}
+    .ticker-inner:hover{animation-play-state:paused}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .ticker-item{display:inline-flex;align-items:center;gap:.6rem;padding:0 2.8rem}
+    .ticker-item::after{content:'·';color:rgba(255,255,255,.12);margin-left:2.8rem}
+    .ticker-label{font-family:'Courier New',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:#737373}
+    .ticker-value{font-family:'Courier New',monospace;font-size:1rem;color:#fff;letter-spacing:-.01em}
+    .ticker-value.accent-v{color:#8B5CF6}
+    .ticker-value.accent-c{color:#06B6D4}
+    .ticker-value.accent-e{color:#10B981}
+
+    /* ══════════ WORK WITH ME ══════════ */
+    .wwm-section{padding:clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,4rem);max-width:1100px;margin:0 auto}
+    .wwm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:2.8rem}
+    @media(max-width:640px){.wwm-grid{grid-template-columns:1fr}}
+    .wwm-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:1.5rem;padding:2.2rem;transition:opacity 700ms var(--ease),transform 700ms var(--ease),border-color 350ms,box-shadow 350ms,background 350ms;cursor:default;opacity:0;transform:translateY(30px)}
+    .wwm-card.in{opacity:1;transform:translateY(0)}
+    .wwm-card:hover{transform:translateY(-8px);border-color:rgba(139,92,246,.25);background:rgba(255,255,255,.04);box-shadow:0 0 20px -10px rgba(139,92,246,.4)}
+    .wwm-card-icon{font-size:1.6rem;margin-bottom:1.2rem}
+    .wwm-card-title{font-family:var(--serif);font-size:1.3rem;font-weight:400;letter-spacing:-.02em;margin-bottom:.65rem;line-height:1.15}
+    .wwm-card-body{font-size:.9rem;font-weight:300;line-height:1.8;color:#737373}
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-left">
+    <a class="nav-home-icon" onclick="navigate('home')" title="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/>
+        <path d="M9 21V12h6v9"/>
+      </svg>
+    </a>
+    <a class="nav-logo" onclick="navigate('home')">Viviana Caro</a>
+  </div>
+  <div class="nav-links">
+    <a onclick="navigate('research')" data-page="research">Research</a>
+    <a onclick="navigate('about')" data-page="about">About</a>
+    <a onclick="navigate('events')" data-page="events">Public Events</a>
+    <a onclick="navigate('consultancy')" data-page="consultancy">Consultancy</a>
+  </div>
+  <a onclick="navigate('contact')" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- ════════════════════════════════
+     HOME
+════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <section id="hero">
+    <div class="orbs">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+    </div>
+    <div class="hero-eyebrow reveal">
+      <span class="eyebrow-dot"></span>
+      Viviana Caro
+    </div>
+    <h1 class="hero-title reveal d1">
+      Acoustic States<br>of <em class="shimmer">Consciousness</em>
+    </h1>
+    <p class="hero-tagline reveal d2">
+      Evidence based protocol using sound to reliably induce altered states of consciousness.
+    </p>
+    <p class="hero-sub reveal d3">
+      Do you want to design experiences that reliably shift perception, emotion, and awareness in a safe and personalised way?
+    </p>
+    <div class="hero-actions reveal d3">
+      <a onclick="navigate('contact')" class="shiny-wrap"><span class="shiny-inner">Start a conversation</span></a>
+      <a onclick="navigate('research')" class="btn-ghost">Explore Research</a>
+    </div>
+  </section>
+
+  <!-- ── Metrics Ticker ── -->
+  <div class="ticker-strip">
+    <div class="ticker-inner" id="tickerInner">
+      <!-- first copy -->
+      <span class="ticker-item"><span class="ticker-label">Field</span><span class="ticker-value accent-v">Acoustic Neuroscience</span></span>
+      <span class="ticker-item"><span class="ticker-label">Method</span><span class="ticker-value accent-c">Evidence-Based Protocols</span></span>
+      <span class="ticker-item"><span class="ticker-label">State</span><span class="ticker-value accent-e">Altered Consciousness</span></span>
+      <span class="ticker-item"><span class="ticker-label">Frequency Range</span><span class="ticker-value">0.5 – 40 Hz</span></span>
+      <span class="ticker-item"><span class="ticker-label">Modality</span><span class="ticker-value accent-v">Immersive Spatial Audio</span></span>
+      <span class="ticker-item"><span class="ticker-label">Approach</span><span class="ticker-value accent-c">Set · Setting · Sound</span></span>
+      <span class="ticker-item"><span class="ticker-label">Research</span><span class="ticker-value accent-e">Neuroaesthetics</span></span>
+      <span class="ticker-item"><span class="ticker-label">Protocol</span><span class="ticker-value">Theta-Deep · 4 Hz Carrier</span></span>
+      <span class="ticker-item"><span class="ticker-label">Applications</span><span class="ticker-value accent-v">Retreats · Clinics · Festivals</span></span>
+      <span class="ticker-item"><span class="ticker-label">Outcome</span><span class="ticker-value accent-c">Self-Transcendence</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item"><span class="ticker-label">Field</span><span class="ticker-value accent-v">Acoustic Neuroscience</span></span>
+      <span class="ticker-item"><span class="ticker-label">Method</span><span class="ticker-value accent-c">Evidence-Based Protocols</span></span>
+      <span class="ticker-item"><span class="ticker-label">State</span><span class="ticker-value accent-e">Altered Consciousness</span></span>
+      <span class="ticker-item"><span class="ticker-label">Frequency Range</span><span class="ticker-value">0.5 – 40 Hz</span></span>
+      <span class="ticker-item"><span class="ticker-label">Modality</span><span class="ticker-value accent-v">Immersive Spatial Audio</span></span>
+      <span class="ticker-item"><span class="ticker-label">Approach</span><span class="ticker-value accent-c">Set · Setting · Sound</span></span>
+      <span class="ticker-item"><span class="ticker-label">Research</span><span class="ticker-value accent-e">Neuroaesthetics</span></span>
+      <span class="ticker-item"><span class="ticker-label">Protocol</span><span class="ticker-value">Theta-Deep · 4 Hz Carrier</span></span>
+      <span class="ticker-item"><span class="ticker-label">Applications</span><span class="ticker-value accent-v">Retreats · Clinics · Festivals</span></span>
+      <span class="ticker-item"><span class="ticker-label">Outcome</span><span class="ticker-value accent-c">Self-Transcendence</span></span>
+    </div>
+  </div>
+
+  <!-- Prompting Consciousness -->
+  <section id="prompting">
+    <div class="prompting-layout">
+
+      <div>
+        <div class="section-tag reveal">What I do</div>
+        <h2 class="section-title reveal d1">Designing the Conditions for Transcendental Experiences</h2>
+        <p class="prompting-body reveal d2">
+          Transcendental experiences are not accidents. They arise from a precise architecture of sound, space, time, and intention — when each element is placed with care, the conditions for transformation become reliable.
+        </p>
+        <p class="prompting-body reveal d3" style="margin-top:.8rem;">
+          I design these conditions. Working with retreat centres, clinics, festivals, and cultural organisations, I develop sonic protocols and experiential frameworks that guide individuals and groups into structured states of expanded awareness — supporting emotional processing, perceptual shifts, awe, and deep integration.
+        </p>
+        <p class="prompting-body reveal d3" style="margin-top:.8rem;">
+          This is not about adding music to an experience. It is about engineering how consciousness moves through time.
+        </p>
+        <div class="prompting-cta reveal d3">
+          <a onclick="navigate('contact')" class="shiny-wrap">
+            <span class="shiny-inner">Explore collaboration</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal d2">
+        <div class="ide-window">
+          <div class="ide-toolbar">
+            <div class="win-dot wd-r"></div>
+            <div class="win-dot wd-y"></div>
+            <div class="win-dot wd-g"></div>
+            <span class="ide-filename">consciousness.js</span>
+            <button class="ide-copy" id="copyBtn">⌘ copy</button>
+          </div>
+          <div class="ide-code" id="codeBlock">
+<span class="cv">import</span> <span class="cw">{ Psychonaute }</span> <span class="cv">from</span> <span class="ce">'@Viviana'</span><span class="cg">;</span>
+
+<span class="cg">// Initialise with your INNER journey</span>
+<span class="cg">// Setting the right intention</span>
+<span class="cv">const</span> <span class="cc">journey</span> <span class="cw">= new</span> <span class="cc">Psychonaute</span><span class="cw">({</span>
+  <span class="cw">apiKey:</span> <span class="ce">'explore it first_•••••••••••'</span><span class="cg">,</span>
+  <span class="cw">region:</span> <span class="cw">[</span><span class="ce">'heart'</span><span class="cg">,</span> <span class="ce">'forehead'</span><span class="cg">,</span> <span class="ce">'palms'</span><span class="cw">]</span>
+<span class="cw">});</span>
+
+<span class="cg">// Begin a session — contemplate in stillness</span>
+<span class="cv">const</span> <span class="cc">session</span> <span class="cw">= await</span> <span class="cc">journey</span><span class="cw">.</span><span class="co">contemplateInStillness</span><span class="cw">({</span>
+  <span class="cw">preset:</span> <span class="ce">'theta-deep'</span><span class="cg">,</span>
+  <span class="cw">duration:</span> <span class="co">1800</span><span class="cg">,</span>
+  <span class="cw">carrier:</span> <span class="co">4</span><span class="cg">,     </span><span class="cg">// Hz — delta</span>
+<span class="cw">});</span>
+
+<span class="cg">// Stream coherence in real time</span>
+<span class="cc">session</span><span class="cw">.</span><span class="co">on</span><span class="cw">(</span><span class="ce">'coherence'</span><span class="cw">, (</span><span class="cc">data</span><span class="cw">) => {</span>
+  <span class="ce">loveForOtherHumans</span><span class="cw">(</span><span class="ce">`Index: </span><span class="cw">${</span><span class="cc">data</span><span class="cw">.</span><span class="cc">index</span><span class="cw">}</span><span class="ce"> %`</span><span class="cw">);</span>
+<span class="cw">});</span>
+
+<span class="cg">await</span> <span class="cc">session</span><span class="cw">.</span><span class="co">start</span><span class="cw">();</span>
+<span class="cg">// See you on the other side.</span>
+          </div>
+        </div>
+        <p class="ide-after" style="font-style:normal">
+          Think of how precise an LLM becomes with the right prompt, consciousness may not be so different. Altered states do not happen by chance. They arise from a delicate interplay between person, environment, expectation, and the prompts that shape awareness.
+        </p>
+        <div style="margin-top:1.4rem;display:flex;justify-content:center;">
+          <a onclick="navigate('contact')" class="shiny-wrap"><span class="shiny-inner">Discuss a project</span></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Work With Me -->
+  <section class="wwm-section">
+    <div style="text-align:center;max-width:640px;margin:0 auto">
+      <div class="section-tag reveal">Work With Me</div>
+      <h2 class="section-title reveal d1">How We Can<br>Collaborate</h2>
+      <p class="section-sub reveal d2">Each engagement is shaped around your context — the people, the space, and the outcome you are designing for.</p>
+    </div>
+    <div class="wwm-grid">
+      <div class="wwm-card reveal d1">
+        <div class="wwm-card-icon">🎙️</div>
+        <h3 class="wwm-card-title">Workshop Facilitation</h3>
+        <p class="wwm-card-body">Immersive group experiences that combine theory, guided listening, and direct perceptual exploration. Designed for retreats, conferences, wellbeing programmes, and cultural events — from two hours to multi-day formats.</p>
+      </div>
+      <div class="wwm-card reveal d2">
+        <div class="wwm-card-icon">🔬</div>
+        <h3 class="wwm-card-title">Consultation</h3>
+        <p class="wwm-card-body">Strategic advisory for organisations working with altered states, immersive environments, or sound-based wellbeing. I help you structure your programme, define your sonic protocol, and build consistency into your participant outcomes.</p>
+      </div>
+      <div class="wwm-card reveal d3">
+        <div class="wwm-card-icon">📐</div>
+        <h3 class="wwm-card-title">Protocol Design</h3>
+        <p class="wwm-card-body">Developing bespoke sonic and experiential protocols — including sound selection, sequencing, frequency architecture, and pacing guidelines — grounded in neuroscience and tested in practice.</p>
+      </div>
+      <div class="wwm-card reveal d4">
+        <div class="wwm-card-icon">✦</div>
+        <h3 class="wwm-card-title">Experience Design</h3>
+        <p class="wwm-card-body">End-to-end design of altered state experiences: spatial audio layout, environmental architecture, participant journey mapping, and integration frameworks. For retreat centres, festivals, wellness spaces, and cultural institutions.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem" class="reveal d4">
+      <a onclick="navigate('contact')" class="shiny-wrap" style="display:inline-block"><span class="shiny-inner">Start a conversation</span></a>
+    </div>
+  </section>
+
+</div>
+
+<!-- ════════════════════════════════
+     RESEARCH
+════════════════════════════════ -->
+<div id="page-research" class="page">
+  <div class="page-wrap">
+    <div class="research-header">
+      <div class="section-tag reveal">Research</div>
+      <h1 class="section-title reveal d1">The Architecture of Acoustic<br><em>States of Consciousness</em></h1>
+      <p class="research-intro reveal d2">
+        Altered states of consciousness are not anomalies — they are <strong>core to human cognition, creativity, and transformation</strong>. My research investigates how these states can be intentionally designed through sound, space, and attention. Drawing from neuroscience, ritual studies, and music, I explore how immersive environments modulate perception, reduce cognitive rigidity, deepen emotional processing, and facilitate self-transcendent experience.
+      </p>
+    </div>
+    <div class="research-grid">
+      <div class="r-card reveal d1">
+        <p class="r-card-num">01 — Foundations</p>
+        <h3 class="r-card-title">Quantum<br><em>Mechanics</em></h3>
+        <p class="r-card-body">Exploring quantum coherence in biological systems and its implications for consciousness. The Observer Effect as a framework for intentional listening — how the act of witnessing changes the field you inhabit.</p>
+      </div>
+      <div class="r-card reveal d2">
+        <p class="r-card-num">02 — Tradition</p>
+        <h3 class="r-card-title">Ritual<br><em>Research</em></h3>
+        <p class="r-card-body">Cross-cultural documentation of sound-induced altered states: Shipibo icaros, Mongolian khoomei, Tuvan throat singing, and West African drumming. Forty thousand years of human ceremony as evidence.</p>
+      </div>
+      <div class="r-card reveal d3">
+        <p class="r-card-num">03 — Science</p>
+        <h3 class="r-card-title">Neuroaesthetics<br><em>&amp; Psychology</em></h3>
+        <p class="r-card-body">Default mode network suppression during deep listening, psychoacoustic triggers for flow and awe states, and the neuroscience of beauty as a doorway to expanded awareness.</p>
+      </div>
+      <div class="r-card reveal d2">
+        <p class="r-card-num">04 — Composition</p>
+        <h3 class="r-card-title">Musicology &amp;<br><em>Electronic Music</em></h3>
+        <p class="r-card-body">From Pauline Oliveros's Deep Listening to today's immersive electronic composers. How spectral composition and frequency architecture create the conditions for expanded inner states.</p>
+      </div>
+      <div class="r-card reveal d3">
+        <p class="r-card-num">05 — Environment</p>
+        <h3 class="r-card-title">Immersive<br><em>Sound</em></h3>
+        <p class="r-card-body">Spatial audio design, resonant frequency physics, and the architecture of listening environments. How binaural recording, speaker placement, and acoustic treatment shape the depth of the inner journey.</p>
+      </div>
+      <div class="r-card reveal d4">
+        <p class="r-card-num">06 — Frontier</p>
+        <h3 class="r-card-title">Psychedelic<br><em>Research</em></h3>
+        <p class="r-card-body">The role of music in Johns Hopkins and Imperial College psilocybin trials. Non-pharmacological protocols as standalone and complementary practices at the intersection of sound, medicine, and transformation.</p>
+      </div>
+    </div>
+    <blockquote class="research-quote reveal d3">
+      "Sound is one of the most direct tools we have to access altered states — when structured with precision."
+    </blockquote>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     ABOUT
+════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-wrap">
+    <div class="about-layout">
+      <div class="about-img-placeholder reveal">[ Photo ]</div>
+      <div class="about-right">
+        <div class="section-tag reveal">About</div>
+        <h1 class="section-title reveal d1">Viviana<br><em>Caro</em></h1>
+
+        <p class="about-text reveal d2">I am a researcher and consultant working at the intersection of neuroscience, immersive sound, and altered states of consciousness. My work focuses on how experiences can be <strong>designed</strong> — not just facilitated — to guide perception, emotion, and awareness.</p>
+
+        <p class="about-text reveal d3">I am one of the few practitioners working across immersive sound design, consciousness research, neuroaesthetics, sonic art, and ritual studies. This allows me to approach altered states not only as experiences, but as <strong>systems that can be structured, refined, and scaled</strong>.</p>
+
+        <p class="about-text reveal d3">My practice integrates scientific research with an artistic approach rooted in deep listening, minimalism, and contemporary ritual. I draw on the lineage of Pauline Oliveros, the teachings of Plum Village (founded by Zen Master Thich Nhat Hanh), and Carl Jung's active imagination — bringing contemplative and intuitive sensibilities into my sonic work.</p>
+
+        <p class="about-text reveal d4">In parallel, I compose and perform using field recordings, modular synthesis and AI, blending natural and electronic textures to create immersive soundscapes designed for inner exploration, communal attunement, and altered perceptual states. Across both my academic and artistic work, I investigate the right set and setting for inducing altered states of consciousness through sound.</p>
+
+        <p class="about-text reveal d4">I am particularly interested in how these states — awe, absorption, deep presence, shared emotional resonance — enhance imagination, creativity, intuition, and a sense of agency. In an era increasingly shaped by artificial intelligence, I see these capacities as essential. As digital systems grow more intelligent, our human capacities for feeling, sensing, imagining, and connecting become our most vital technologies.</p>
+
+        <p class="about-text reveal d5">Much of my work unfolds through communal experiences: deep listening sessions, immersive raves, sonic meditations, and participatory sound journeys. My research examines how group synchrony, spatial audio, and multisensory environments support collective transformation and new forms of secular ritual.</p>
+
+        <p class="about-text reveal d5" style="font-style:italic;color:rgba(255,255,255,0.5)">My work ultimately asks: how can we design experiences that expand human perception — safely, intentionally, and meaningfully?</p>
+
+        <div class="about-academic reveal d5">
+          <p style="font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:#404040;margin-bottom:1.2rem;margin-top:2.2rem">Academic background</p>
+          <ul class="about-degrees">
+            <li class="about-degree">
+              <span class="deg-title">PhD in Neuroscience, Music &amp; Critical Theory</span>
+              <span class="deg-info">2024–2027 · University of Greenwich · <em>Altered States of Consciousness through Immersive Sound</em></span>
+            </li>
+            <li class="about-degree">
+              <span class="deg-title">MA in Immersive &amp; Spatial Audio Composition</span>
+              <span class="deg-info">2024 · University of Greenwich (Audit)</span>
+            </li>
+            <li class="about-degree">
+              <span class="deg-title">MSc in Psychology of Arts, Neuroaesthetics &amp; Creativity</span>
+              <span class="deg-info">2020 · Goldsmiths, University of London · <em>Language and Music: a common origin</em></span>
+            </li>
+            <li class="about-degree">
+              <span class="deg-title">BSc in Cognitive Psychology</span>
+              <span class="deg-info">2014–2018 · University of Barcelona</span>
+            </li>
+            <li class="about-degree">
+              <span class="deg-title">Training in Deep Listening — Intensive</span>
+              <span class="deg-info">2025 · The Center for Deep Listening</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PUBLIC EVENTS
+════════════════════════════════ -->
+<div id="page-events" class="page">
+  <div class="page-wrap">
+    <div class="events-header">
+      <div class="section-tag reveal">Collective Field</div>
+      <h1 class="section-title reveal d1">Public<br><em>Events</em></h1>
+      <p class="section-sub reveal d2">Public events are experimental environments where I explore the impact of sound on perception and collective states. These are not performances in the traditional sense — they are designed experiences.</p>
+    </div>
+    <div class="event-formats">
+      <div class="fmt-card reveal d1">
+        <div class="event-img-slot">
+          <span class="event-img-label">Photo</span>
+        </div>
+        <div class="fmt-card-body">
+          <h3 class="fmt-title">Experimental Sound Environments</h3>
+          <p class="fmt-body">Intimate gatherings of 10–25 people. A shared sonic space designed to facilitate expanded awareness in community. Set and setting are carefully crafted for each event.</p>
+        </div>
+      </div>
+      <div class="fmt-card reveal d2">
+        <div class="event-img-slot">
+          <span class="event-img-label">Photo</span>
+        </div>
+        <div class="fmt-card-body">
+          <h3 class="fmt-title">Spatial Audio Performances</h3>
+          <p class="fmt-body">Larger-format live performances combining spatial audio, live electronics, and guided contemplative listening. The audience is invited not just to hear, but to travel.</p>
+        </div>
+      </div>
+      <div class="fmt-card reveal d3">
+        <div class="event-img-slot">
+          <span class="event-img-label">Photo</span>
+        </div>
+        <div class="fmt-card-body">
+          <h3 class="fmt-title">Research-Based Workshops</h3>
+          <p class="fmt-body">Talks, listening sessions, and collaborative explorations of consciousness through sound — combining theory and direct experience for practitioners and the curious alike.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Past events gallery -->
+    <div style="margin-bottom:3.5rem">
+      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:#404040;margin-bottom:1.5rem;text-align:center">Gallery</p>
+      <div class="events-gallery">
+        <div class="gallery-slot reveal d1"><span class="event-img-label">Photo</span></div>
+        <div class="gallery-slot reveal d2"><span class="event-img-label">Photo</span></div>
+        <div class="gallery-slot reveal d2"><span class="event-img-label">Photo</span></div>
+        <div class="gallery-slot reveal d3"><span class="event-img-label">Photo</span></div>
+        <div class="gallery-slot reveal d3"><span class="event-img-label">Photo</span></div>
+        <div class="gallery-slot reveal d4"><span class="event-img-label">Photo</span></div>
+      </div>
+    </div>
+    <div class="upcoming-block reveal d3">
+      <h3>Upcoming Dates</h3>
+      <p>Events are announced via newsletter and social media.<br>Leave your email and I'll notify you directly.</p>
+      <form id="notifyForm" class="subscribe-row">
+        <input type="email" id="notify-email" name="email" placeholder="your@email.com" required data-fs-field />
+        <input type="hidden" name="type" value="Event notification request" />
+        <button type="submit" class="shiny-wrap" data-fs-submit-btn><span class="shiny-inner">Notify me</span></button>
+      </form>
+      <div id="notifySuccess" style="display:none;margin-top:1rem;font-size:.9rem;font-weight:300;color:var(--emerald)">✦ &nbsp; You're on the list — I'll be in touch before the next event.</div>
+    </div>
+    <script>
+      window.formspree = window.formspree || function(){(formspree.q=formspree.q||[]).push(arguments)};
+      formspree('initForm',{formElement:'#notifyForm',formId:'xeepbpnp'});
+      document.getElementById('notifyForm').addEventListener('submit', function() {
+        setTimeout(function(){
+          var s = document.querySelector('#notifyForm [data-fs-success]');
+          if (s && s.style.display !== 'none') {
+            document.getElementById('notifySuccess').style.display = 'block';
+          }
+        }, 1200);
+      });
+    </script>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     CONSULTANCY
+════════════════════════════════ -->
+<div id="page-consultancy" class="page">
+  <div class="page-wrap">
+    <div class="consult-hero">
+      <div class="section-tag reveal">Neuroaesthetics</div>
+      <h1 class="section-title reveal d1">Consulting for Altered State<br><em>Experience Design</em></h1>
+      <p class="section-sub reveal d2">I work with organisations designing experiences that shift consciousness — from psychedelic retreats to immersive cultural environments. My role is to help structure these experiences so they become safer, more consistent, and more impactful.</p>
+    </div>
+    <div class="consult-grid">
+      <div class="consult-card reveal d1">
+        <div class="consult-card-icon">🌀</div>
+        <h3 class="consult-card-title">Set &amp; Setting<br><em>Architecture</em></h3>
+        <p class="consult-card-body">Structuring the environmental and psychological conditions that shape altered states, including space, sequencing, participant flow, and transitions.</p>
+      </div>
+      <div class="consult-card reveal d2">
+        <div class="consult-card-icon">🔊</div>
+        <h3 class="consult-card-title">Sonic Protocol<br><em>Design</em></h3>
+        <p class="consult-card-body">Designing the temporal structure of sound across an experience — from onset to peak to integration — to support emotional regulation, depth, and coherence.</p>
+      </div>
+      <div class="consult-card reveal d2">
+        <div class="consult-card-icon">🛡️</div>
+        <h3 class="consult-card-title">Experience<br><em>Sequencing</em></h3>
+        <p class="consult-card-body">Designing how an experience unfolds over time — including pacing, transitions, emotional phases, and the arc of return.</p>
+      </div>
+      <div class="consult-card reveal d3">
+        <div class="consult-card-icon">🎵</div>
+        <h3 class="consult-card-title">Integration<br><em>Frameworks</em></h3>
+        <p class="consult-card-body">Supporting the transition from experience to meaning — helping participants retain, process, and apply insights beyond the event itself.</p>
+      </div>
+      <div class="consult-card reveal d3">
+        <div class="consult-card-icon">👂</div>
+        <h3 class="consult-card-title">Immersive Audio<br><em>Strategy</em></h3>
+        <p class="consult-card-body">Advising on spatial sound systems, acoustic design, and how immersive audio technologies can deepen experience without overwhelming it.</p>
+      </div>
+      <div class="consult-card reveal d4">
+        <div class="consult-card-icon">🏛️</div>
+        <h3 class="consult-card-title">Research &amp; Institutional<br><em>Collaboration</em></h3>
+        <p class="consult-card-body">Working with universities, clinics, and cultural organisations to develop new approaches to altered state design grounded in both research and practice.</p>
+      </div>
+    </div>
+    <div style="margin-bottom:3rem" class="reveal d4">
+      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:#404040;margin-bottom:1.2rem;text-align:center">Who I work with</p>
+      <div class="about-degrees" style="max-width:760px;margin:0 auto;">
+        <div class="about-degree"><span class="deg-title">Psychedelic retreat centres</span></div>
+        <div class="about-degree"><span class="deg-title">Mental health and wellness clinics</span></div>
+        <div class="about-degree"><span class="deg-title">Wellness retreats</span></div>
+        <div class="about-degree"><span class="deg-title">Pop up cities</span></div>
+        <div class="about-degree"><span class="deg-title">Immersive experience studios</span></div>
+        <div class="about-degree"><span class="deg-title">Cultural institutions and festivals</span></div>
+        <div class="about-degree"><span class="deg-title">Research labs and universities</span></div>
+      </div>
+    </div>
+    <div class="consult-cta reveal d4">
+      <h3>Let's build something meaningful</h3>
+      <p>If you are working with altered states, immersive sound, or experience design — and want to approach them with greater structure and precision, I’d be interested to hear about your work.</p>
+      <div class="cta-row">
+        <a onclick="navigate('contact')" class="shiny-wrap"><span class="shiny-inner">Start a conversation</span></a>
+        <a onclick="navigate('research')" class="btn-ghost">Explore the research</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     CONTACT
+════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-wrap-narrow">
+    <div class="contact-header">
+      <div class="section-tag reveal">Connect</div>
+      <h1 class="section-title reveal d1">Let's have a<br><em>conversation</em></h1>
+      <p class="section-sub reveal d2">If you are working on a project involving altered states, immersive sound, or experiential design — feel free to reach out.</p>
+    </div>
+    <div class="contact-form-wrap reveal d2">
+      <div data-fs-success style="display:none;text-align:center;padding:2.5rem 1.5rem">
+        <p style="font-size:1.5rem;margin-bottom:.8rem">✦</p>
+        <p style="font-family:var(--serif);font-size:1.5rem;font-style:italic;margin-bottom:1rem;letter-spacing:-.02em">Message received</p>
+        <p style="font-size:.95rem;font-weight:300;color:var(--neutral);line-height:1.75;max-width:420px;margin:0 auto">Thanks — I'll try to get back to you within 48 hours. If you don't hear from me, please send me an email directly to <a href="mailto:anaivivcaro@gmail.com" style="color:#a78bfa;text-decoration:underline;text-underline-offset:3px">anaivivcaro@gmail.com</a> — thanks!</p>
+      </div>
+      <div data-fs-error style="display:none;color:#f87171;font-size:.85rem;margin-bottom:1rem;padding:.75rem 1rem;border:1px solid rgba(248,113,113,.2);border-radius:10px;background:rgba(248,113,113,.04)"></div>
+      <form id="contactForm">
+        <div class="form-row">
+          <label for="f-name">Full Name</label>
+          <input type="text" id="f-name" name="name" placeholder="Your full name" required data-fs-field />
+          <span data-fs-error="name" style="font-size:.8rem;color:#f87171;display:block;margin-top:.3rem"></span>
+        </div>
+        <div class="form-row">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" placeholder="your@email.com" required data-fs-field />
+          <span data-fs-error="email" style="font-size:.8rem;color:#f87171;display:block;margin-top:.3rem"></span>
+        </div>
+        <div class="form-row">
+          <label for="f-reason">What would you like to explore together?</label>
+          <select id="f-reason" name="reason" required data-fs-field>
+            <option value="" disabled selected>Pick what resonates…</option>
+            <option value="Consultancy">Consultancy</option>
+            <option value="Research collaboration">Research collaboration</option>
+            <option value="Speaking / performance">Speaking / performance</option>
+            <option value="Workshop facilitation for a group">Workshop facilitation for a group</option>
+            <option value="Press and media">Press &amp; media</option>
+            <option value="Let's grab a coffee">Let's grab a coffee ☕</option>
+            <option value="Something else entirely">Something else entirely</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="f-message">Tell me more</label>
+          <textarea id="f-message" name="message" placeholder="What's the project? What are you working on? What's on your mind…" required data-fs-field></textarea>
+          <span data-fs-error="message" style="font-size:.8rem;color:#f87171;display:block;margin-top:.3rem"></span>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="shiny-wrap" data-fs-submit-btn><span class="shiny-inner" id="submitLabel">Send message</span></button>
+        </div>
+      </form>
+    </div>
+    <script>
+      window.formspree = window.formspree || function(){(formspree.q=formspree.q||[]).push(arguments)};
+      formspree('initForm',{formElement:'#contactForm',formId:'xeepbpnp'});
+    </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+  </div>
+</div>
+
+<!-- FAB BUTTONS -->
+<div class="fab-group">
+  <button class="fab" id="fabBack" title="Go back" onclick="historyBack()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </button>
+  <button class="fab" id="fabTop" title="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+</div>
+
+<!-- ════════════════════════════════
+     FOOTER
+════════════════════════════════ -->
+<footer>
+  <div class="footer-line">
+    <span class="footer-brand-name">Acoustic States of Consciousness — Sound as Technology for Self-Transcendence</span>
+    <div class="footer-right">
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/vivianacaros/" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/viviaanacaro/" target="_blank" rel="noopener" class="social-link" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://substack.com/@vivianacaro" target="_blank" rel="noopener" class="social-link" title="Substack">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+        </a>
+        <a href="https://t.me/Vicaaro" target="_blank" rel="noopener" class="social-link" title="Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+      </div>
+      <span class="footer-copy">© 2026 Viviana Caro</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── History-aware Router ── */
+  let _currentPage = 'home';
+  function navigate(page, pushState) {
+    if (pushState !== false) history.pushState({ page }, '', '#' + page);
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + page);
+    if (!target) return;
+    _currentPage = page;
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelectorAll('.nav-links [data-page]').forEach(a => {
+      a.classList.toggle('active-link', a.dataset.page === page);
+    });
+    setTimeout(() => {
+      target.querySelectorAll('.reveal, .r-card, .consult-card, .wwm-card').forEach(el => {
+        el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
+      });
+    }, 40);
+    updateFab();
+  }
+  window.addEventListener('popstate', e => {
+    const page = (e.state && e.state.page) || 'home';
+    navigate(page, false);
+  });
+  function historyBack() {
+    if (history.length > 1) { history.back(); }
+    else { navigate('home'); }
+  }
+
+  /* ── FAB visibility ── */
+  const fabTop  = document.getElementById('fabTop');
+  const fabBack = document.getElementById('fabBack');
+  function updateFab() {
+    const onHome = _currentPage === 'home';
+    fabBack.classList.toggle('visible', !onHome);
+    // scroll-to-top only shows when scrolled
+  }
+  window.addEventListener('scroll', () => {
+    fabTop.classList.toggle('visible', window.scrollY > 220);
+  }, { passive: true });
+
+  /* ── Scroll Reveal ── */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal, .r-card, .consult-card, .wwm-card').forEach(el => revealObs.observe(el));
+
+  /* ── Init home ── */
+  history.replaceState({ page: 'home' }, '', '#home');
+  setTimeout(() => {
+    document.querySelectorAll('#page-home .reveal').forEach(el => el.classList.add('in'));
+  }, 120);
+
+  /* ── Copy ── */
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    const text = document.getElementById('codeBlock').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      this.textContent = '✓ copied';
+      setTimeout(() => { this.textContent = '⌘ copy'; }, 1800);
+    });
+  });
+
+  /* ── Cursor ── */
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+  (function raf() {
+    rx += (mx - rx) * 0.11; ry += (my - ry) * 0.11;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(raf);
+  })();
+  document.querySelectorAll('a, button, .r-card, .sess-card, .fmt-card, .consult-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2.2)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+      ring.style.borderColor = 'rgba(139,92,246,.65)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.borderColor = 'rgba(139,92,246,.38)';
+    });
+  });
+
+</script>
+</body>
+</html>
