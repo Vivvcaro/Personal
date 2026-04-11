@@ -52,10 +52,10 @@
       isolation:isolate;
     }
     .nav-left{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
-    .nav-logo{font-family:var(--serif);font-style:italic;font-size:.95rem;letter-spacing:-.01em;white-space:nowrap;color:#fff;transition:opacity 300ms var(--ease)}
+    .nav-logo{font-family:var(--serif);font-style:normal;font-size:.95rem;letter-spacing:-.01em;white-space:nowrap;color:#fff;transition:opacity 300ms var(--ease)}
     .nav-logo:hover{opacity:.65}
-    .nav-home-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid rgba(139,92,246,.35);border-radius:50%;color:#a78bfa;flex-shrink:0;transition:color 250ms,border-color 250ms,background 250ms;background:rgba(139,92,246,.08)}
-    .nav-home-icon:hover{color:#c4b5fd;border-color:rgba(139,92,246,.65);background:rgba(139,92,246,.18)}
+    .nav-home-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid rgba(16,185,129,.35);border-radius:50%;color:#10B981;flex-shrink:0;transition:color 250ms,border-color 250ms,background 250ms;background:rgba(16,185,129,.08)}
+    .nav-home-icon:hover{color:#34d399;border-color:rgba(16,185,129,.65);background:rgba(16,185,129,.18)}
     .nav-home-icon svg{width:12px;height:12px;display:block}
     .nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:center}
     .nav-links a{font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:#a3a3a3;padding:6px 10px;border-radius:9999px;white-space:nowrap;transition:color 200ms,background 200ms}
@@ -69,7 +69,7 @@
     /* ── SHARED ── */
     .section-tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--violet);border:1px solid rgba(139,92,246,.25);border-radius:9999px;padding:.28rem .9rem;background:rgba(139,92,246,.06)}
     .section-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:400;line-height:1.1;letter-spacing:-.03em;margin-top:.9rem}
-    .section-title em{font-style:italic}
+    .section-title em{font-style:normal}
     .section-sub{font-size:1rem;font-weight:300;color:var(--neutral);line-height:1.75;margin-top:.9rem}
     .page-wrap{max-width:1200px;margin:0 auto;padding:clamp(7rem,12vw,10rem) clamp(1.5rem,5vw,4rem) clamp(4rem,8vw,7rem)}
     .page-wrap-narrow{max-width:720px;margin:0 auto;padding:clamp(7rem,12vw,10rem) clamp(1.5rem,5vw,3rem) clamp(4rem,8vw,7rem)}
@@ -104,9 +104,9 @@
     .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);animation:blink 2.5s ease-in-out infinite}
     @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,.6)}50%{opacity:.7;box-shadow:0 0 0 5px rgba(16,185,129,0)}}
     .hero-title{font-family:var(--serif);font-size:clamp(3.2rem,8vw,7.5rem);line-height:.94;letter-spacing:-.03em;font-weight:400;position:relative;z-index:1;margin-bottom:1.8rem}
-    .hero-title em{font-style:italic}
-    .hero-tagline{max-width:540px;margin:0 auto .9rem;font-size:.88rem;font-weight:300;letter-spacing:.04em;line-height:1.7;color:rgba(255,255,255,.45);position:relative;z-index:1;text-transform:none}
-    .hero-sub{max-width:520px;margin:0 auto 2.8rem;font-size:1.1rem;font-weight:300;line-height:1.75;color:var(--neutral);position:relative;z-index:1}
+    .hero-title em{font-style:normal}
+    .hero-tagline{max-width:580px;margin:0 auto 1.1rem;font-size:1.15rem;font-weight:300;line-height:1.7;color:rgba(255,255,255,.75);position:relative;z-index:1}
+    .hero-sub{max-width:520px;margin:0 auto 2.8rem;font-size:.95rem;font-weight:300;line-height:1.75;color:var(--neutral);position:relative;z-index:1}
     .hero-actions{display:flex;align-items:center;gap:1.2rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
 
     /* Prompting Consciousness */
@@ -133,8 +133,10 @@
     .research-header{text-align:center;margin-bottom:4rem}
     .research-header .section-title{font-size:clamp(2rem,4.5vw,3.5rem);max-width:700px;margin:.8rem auto 0}
     .research-intro{max-width:680px;margin:1.5rem auto 0;font-size:1.05rem;font-weight:300;line-height:1.82;color:var(--neutral)}
-    .research-quote{max-width:760px;margin:4rem auto 0;padding:2.5rem;border:1px solid rgba(139,92,246,.18);border-radius:1.5rem;background:rgba(139,92,246,.04);font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.5vw,1.5rem);line-height:1.5;color:rgba(255,255,255,.8);text-align:center;letter-spacing:-.01em}
-    .research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.5rem}
+    .research-quote{max-width:760px;margin:4rem auto 0;padding:2.5rem;border:1px solid rgba(139,92,246,.18);border-radius:1.5rem;background:rgba(139,92,246,.04);font-family:var(--serif);font-style:normal;font-size:clamp(1.1rem,2.5vw,1.5rem);line-height:1.5;color:rgba(255,255,255,.8);text-align:center;letter-spacing:-.01em}
+    .research-img-wrap{margin:2.5rem 0;border-radius:1.5rem;overflow:hidden;max-height:420px}
+    .research-hero-img{width:100%;height:420px;object-fit:cover;display:block}
+    .research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2rem}
     @media(max-width:860px){.research-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:520px){.research-grid{grid-template-columns:1fr}}
     .r-card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:1.5rem;padding:2.2rem;transition:transform 550ms var(--ease),border-color 350ms,box-shadow 350ms,background 350ms;cursor:default;opacity:0;transform:translateY(30px)}
@@ -142,13 +144,15 @@
     .r-card:hover{transform:translateY(-10px);border-color:rgba(139,92,246,.28);background:rgba(255,255,255,.04);box-shadow:0 0 20px -10px rgba(139,92,246,.4)}
     .r-card-num{font-size:9px;text-transform:uppercase;letter-spacing:.3em;color:#404040;margin-bottom:1.4rem;font-family:'Courier New',monospace}
     .r-card-title{font-family:var(--serif);font-size:1.3rem;font-weight:400;letter-spacing:-.02em;line-height:1.15;margin-bottom:.8rem}
-    .r-card-title em{font-style:italic}
+    .r-card-title em{font-style:normal}
     .r-card-body{font-size:.9rem;font-weight:300;line-height:1.8;color:#737373}
 
     /* ══════════ ABOUT ══════════ */
     .about-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:5rem;align-items:start}
     @media(max-width:760px){.about-layout{grid-template-columns:1fr;gap:3rem}}
     .about-img-placeholder{aspect-ratio:3/4;border-radius:1.5rem;background:linear-gradient(135deg,rgba(139,92,246,.12) 0%,rgba(6,182,212,.08) 100%);border:1px solid rgba(139,92,246,.15);display:flex;align-items:center;justify-content:center;color:#404040;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+    .about-img-wrap{border-radius:1.5rem;overflow:hidden;aspect-ratio:3/4}
+    .about-photo{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
     .about-right .section-title{margin-top:0}
     .about-text{font-size:1rem;font-weight:300;line-height:1.85;color:var(--neutral);margin-top:1.2rem}
     .about-text+.about-text{margin-top:1rem}
@@ -203,7 +207,7 @@
     /* ══════════ FOOTER ══════════ */
     footer{background:#050505;border-top:1px solid rgba(255,255,255,.05);padding:1.1rem clamp(1.2rem,4vw,3.5rem)}
     .footer-line{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:nowrap;height:36px}
-    .footer-brand-name{font-family:var(--serif);font-style:italic;font-size:.88rem;font-weight:400;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0;color:#737373}
+    .footer-brand-name{font-family:var(--serif);font-style:normal;font-size:.88rem;font-weight:400;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0;color:#737373}
     /* footer-nav-row removed per design */
     .footer-right{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
     .social-links{display:flex;gap:.4rem;align-items:center}
@@ -244,7 +248,27 @@
     .about-degree{display:flex;flex-direction:column;gap:.2rem;padding:.85rem 1.1rem;border:1px solid rgba(255,255,255,.05);border-radius:.85rem;background:rgba(255,255,255,.015)}
     .deg-title{font-size:.92rem;font-weight:400;color:#d4d4d4;letter-spacing:-.01em}
     .deg-info{font-size:.82rem;font-weight:300;color:#525252;line-height:1.5}
-    .deg-info em{font-style:italic;color:#737373}
+    .deg-info em{font-style:normal;color:#737373}
+
+    /* ══════════ EVENTS BLOCKS ══════════ */
+    .ev-block{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;margin-bottom:5rem;padding-bottom:5rem;border-bottom:1px solid rgba(255,255,255,.05)}
+    .ev-block:last-of-type{border-bottom:none}
+    .ev-block-reverse{grid-template-columns:1fr 1.1fr}
+    .ev-block-reverse .ev-imgs{order:2}
+    .ev-block-reverse .ev-content{order:1}
+    @media(max-width:760px){.ev-block,.ev-block-reverse{grid-template-columns:1fr;gap:2rem}.ev-block-reverse .ev-imgs,.ev-block-reverse .ev-content{order:unset}}
+    .ev-imgs{display:grid;gap:.8rem;border-radius:1.2rem;overflow:hidden}
+    .ev-imgs-2{grid-template-columns:1fr 1fr}
+    .ev-imgs-3{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+    .ev-imgs-3 .ev-img:first-child{grid-column:1/-1}
+    .ev-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:.8rem}
+    .ev-img-poster{aspect-ratio:3/4;object-fit:cover}
+    .ev-tag{display:inline-block;font-size:9px;text-transform:uppercase;letter-spacing:.22em;color:var(--emerald);margin-bottom:.8rem}
+    .ev-title{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:400;letter-spacing:-.02em;line-height:1.1;margin-bottom:1rem}
+    .ev-body{font-size:.95rem;font-weight:300;line-height:1.82;color:var(--neutral)}
+    .ev-list{margin-top:1rem;display:flex;flex-direction:column;gap:.4rem;padding-left:0}
+    .ev-list li{font-size:.9rem;font-weight:300;color:#737373;list-style:none;padding-left:1.2rem;position:relative}
+    .ev-list li::before{content:'—';position:absolute;left:0;color:var(--violet);font-size:.75rem}
 
     /* ══════════ EVENTS IMAGE SLOTS ══════════ */
     .event-img-slot{aspect-ratio:16/9;border-radius:.9rem;background:rgba(255,255,255,.025);border:1px dashed rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
@@ -274,6 +298,29 @@
     .ticker-value.accent-v{color:#8B5CF6}
     .ticker-value.accent-c{color:#06B6D4}
     .ticker-value.accent-e{color:#10B981}
+
+    /* ══════════ CYMATIC ══════════ */
+    .cymatic-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center}
+    #cymaticCanvas{width:100%;max-width:460px;height:auto;aspect-ratio:1;display:block;border-radius:50%;background:transparent}
+    .cymatic-label{margin-top:1rem;font-size:.78rem;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:#404040;text-align:center}
+
+    /* ══════════ IDE CENTRED ══════════ */
+    .ide-centred-wrap{max-width:640px;margin:0 auto;padding:clamp(4rem,8vw,6rem) clamp(1.5rem,5vw,4rem) clamp(2rem,4vw,3rem)}
+
+    /* ══════════ WHAT IF SECTION ══════════ */
+    .whatif-section{padding:clamp(5rem,10vw,8rem) clamp(1.5rem,5vw,4rem);max-width:1100px;margin:0 auto}
+    .whatif-intro{text-align:center;max-width:780px;margin:0 auto 3.5rem}
+    .whatif-title{font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:400;letter-spacing:-.03em;line-height:1.18;margin-top:1rem;color:#fff}
+    .whatif-body{font-size:1rem;font-weight:300;line-height:1.85;color:var(--neutral);margin-top:1.2rem}
+    .whatif-body em{font-style:normal;color:#fff}
+    .astronaut-wrap{display:flex;justify-content:center;margin:2.5rem 0 3rem}
+    .astronaut-svg{width:140px;height:auto;animation:astro-float 7s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(139,92,246,.25))}
+    @keyframes astro-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+    .whatif-cols{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center}
+    @media(max-width:760px){.whatif-cols{grid-template-columns:1fr;gap:2rem}}
+    .whatif-right{display:flex;flex-direction:column;gap:1.4rem}
+    .whatif-right p{font-size:1rem;font-weight:300;line-height:1.85;color:var(--neutral)}
+    .whatif-right .highlight{font-family:var(--serif);font-size:1.15rem;color:rgba(255,255,255,.85);line-height:1.6;font-weight:400}
 
     /* ══════════ WORK WITH ME ══════════ */
     .wwm-section{padding:clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,4rem);max-width:1100px;margin:0 auto}
@@ -306,8 +353,8 @@
   <div class="nav-links">
     <a onclick="navigate('research')" data-page="research">Research</a>
     <a onclick="navigate('about')" data-page="about">About</a>
+    <a onclick="navigate('wwm')" data-page="wwm">Work With Me</a>
     <a onclick="navigate('events')" data-page="events">Public Events</a>
-    <a onclick="navigate('consultancy')" data-page="consultancy">Consultancy</a>
   </div>
   <a onclick="navigate('contact')" class="nav-cta">Get in Touch</a>
 </nav>
@@ -323,18 +370,14 @@
       <div class="orb orb-b"></div>
       <div class="orb orb-c"></div>
     </div>
-    <div class="hero-eyebrow reveal">
-      <span class="eyebrow-dot"></span>
-      Viviana Caro
-    </div>
     <h1 class="hero-title reveal d1">
       Acoustic States<br>of <em class="shimmer">Consciousness</em>
     </h1>
     <p class="hero-tagline reveal d2">
-      Evidence based protocol using sound to reliably induce altered states of consciousness.
+      A non-pharmacological protocol to induce altered states of consciousness.
     </p>
     <p class="hero-sub reveal d3">
-      Do you want to design experiences that reliably shift perception, emotion, and awareness in a safe and personalised way?
+      Designing meaningful experiences that reliably shift perception, emotion, and awareness in a safe and personalised way.
     </p>
     <div class="hero-actions reveal d3">
       <a onclick="navigate('contact')" class="shiny-wrap"><span class="shiny-inner">Start a conversation</span></a>
@@ -386,23 +429,82 @@
         <p class="prompting-body reveal d3" style="margin-top:.8rem;">
           This is not about adding music to an experience. It is about engineering how consciousness moves through time.
         </p>
-        <div class="prompting-cta reveal d3">
-          <a onclick="navigate('contact')" class="shiny-wrap">
-            <span class="shiny-inner">Explore collaboration</span>
-          </a>
-        </div>
       </div>
 
-      <div class="reveal d2">
-        <div class="ide-window">
-          <div class="ide-toolbar">
-            <div class="win-dot wd-r"></div>
-            <div class="win-dot wd-y"></div>
-            <div class="win-dot wd-g"></div>
-            <span class="ide-filename">consciousness.js</span>
-            <button class="ide-copy" id="copyBtn">⌘ copy</button>
-          </div>
-          <div class="ide-code" id="codeBlock">
+      <!-- Cymatic animation -->
+      <div class="cymatic-wrap reveal d2">
+        <canvas id="cymaticCanvas"></canvas>
+        <p class="cymatic-label">Pattern shifts with every listening</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- What If Section -->
+  <section class="whatif-section">
+    <div class="whatif-intro reveal">
+      <div class="section-tag">A question</div>
+      <h2 class="whatif-title reveal d1">What if music is not just an entry point into altered states,<br>but a training ground for them?</h2>
+      <p class="whatif-body reveal d2">What if, before entering psychedelic experiences, we could train perception, attention, and ego flexibility through carefully designed sonic environments? <em>Not to relax. Not to escape.</em> But to learn how to navigate consciousness itself.</p>
+    </div>
+
+    <!-- Floating astronaut -->
+    <div class="astronaut-wrap reveal d2">
+      <svg class="astronaut-svg" viewBox="0 0 130 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- stars -->
+        <circle cx="10" cy="20" r="1" fill="rgba(255,255,255,.4)"/>
+        <circle cx="118" cy="15" r="1.2" fill="rgba(255,255,255,.3)"/>
+        <circle cx="8" cy="140" r=".9" fill="rgba(255,255,255,.35)"/>
+        <circle cx="122" cy="130" r="1" fill="rgba(255,255,255,.4)"/>
+        <circle cx="20" cy="165" r=".8" fill="rgba(255,255,255,.25)"/>
+        <circle cx="115" cy="160" r="1.1" fill="rgba(255,255,255,.3)"/>
+        <!-- helmet outer -->
+        <circle cx="65" cy="52" r="36" fill="rgba(139,92,246,.06)" stroke="rgba(139,92,246,.55)" stroke-width="2"/>
+        <!-- helmet inner visor -->
+        <ellipse cx="65" cy="52" rx="24" ry="26" fill="rgba(6,182,212,.07)" stroke="rgba(6,182,212,.35)" stroke-width="1.2"/>
+        <!-- visor glow reflection -->
+        <ellipse cx="55" cy="42" rx="7" ry="4" fill="rgba(255,255,255,.09)" transform="rotate(-18,55,42)"/>
+        <!-- neck ring -->
+        <rect x="52" y="84" width="26" height="7" rx="3" fill="none" stroke="rgba(139,92,246,.4)" stroke-width="1.5"/>
+        <!-- body suit -->
+        <rect x="38" y="90" width="54" height="52" rx="14" fill="rgba(139,92,246,.05)" stroke="rgba(139,92,246,.45)" stroke-width="2"/>
+        <!-- left arm -->
+        <path d="M38 100 Q16 108 22 130" fill="none" stroke="rgba(139,92,246,.45)" stroke-width="7" stroke-linecap="round"/>
+        <!-- right arm -->
+        <path d="M92 100 Q114 108 108 130" fill="none" stroke="rgba(139,92,246,.45)" stroke-width="7" stroke-linecap="round"/>
+        <!-- left glove -->
+        <circle cx="22" cy="133" r="8" fill="rgba(16,185,129,.06)" stroke="rgba(16,185,129,.5)" stroke-width="1.5"/>
+        <!-- right glove -->
+        <circle cx="108" cy="133" r="8" fill="rgba(16,185,129,.06)" stroke="rgba(16,185,129,.5)" stroke-width="1.5"/>
+        <!-- left leg -->
+        <path d="M52 140 L47 168" fill="none" stroke="rgba(139,92,246,.4)" stroke-width="7" stroke-linecap="round"/>
+        <!-- right leg -->
+        <path d="M78 140 L83 168" fill="none" stroke="rgba(139,92,246,.4)" stroke-width="7" stroke-linecap="round"/>
+        <!-- left boot -->
+        <ellipse cx="46" cy="171" rx="12" ry="5" fill="rgba(16,185,129,.07)" stroke="rgba(16,185,129,.45)" stroke-width="1.5"/>
+        <!-- right boot -->
+        <ellipse cx="84" cy="171" rx="12" ry="5" fill="rgba(16,185,129,.07)" stroke="rgba(16,185,129,.45)" stroke-width="1.5"/>
+        <!-- chest panel -->
+        <rect x="50" y="100" width="30" height="22" rx="5" fill="rgba(6,182,212,.05)" stroke="rgba(6,182,212,.35)" stroke-width="1"/>
+        <circle cx="57" cy="110" r="2.5" fill="rgba(16,185,129,.7)"/>
+        <circle cx="65" cy="110" r="2.5" fill="rgba(139,92,246,.7)"/>
+        <circle cx="73" cy="110" r="2.5" fill="rgba(6,182,212,.7)"/>
+        <!-- backpack -->
+        <rect x="42" y="94" width="12" height="18" rx="3" fill="none" stroke="rgba(6,182,212,.3)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Two columns: IDE left, text right -->
+    <div class="whatif-cols">
+      <div class="ide-window reveal d2">
+        <div class="ide-toolbar">
+          <div class="win-dot wd-r"></div>
+          <div class="win-dot wd-y"></div>
+          <div class="win-dot wd-g"></div>
+          <span class="ide-filename">consciousness.js</span>
+          <button class="ide-copy" id="copyBtn">⌘ copy</button>
+        </div>
+        <div class="ide-code" id="codeBlock">
 <span class="cv">import</span> <span class="cw">{ Psychonaute }</span> <span class="cv">from</span> <span class="ce">'@Viviana'</span><span class="cg">;</span>
 
 <span class="cg">// Initialise with your INNER journey</span>
@@ -426,50 +528,13 @@
 
 <span class="cg">await</span> <span class="cc">session</span><span class="cw">.</span><span class="co">start</span><span class="cw">();</span>
 <span class="cg">// See you on the other side.</span>
-          </div>
-        </div>
-        <p class="ide-after" style="font-style:normal">
-          Think of how precise an LLM becomes with the right prompt, consciousness may not be so different. Altered states do not happen by chance. They arise from a delicate interplay between person, environment, expectation, and the prompts that shape awareness.
-        </p>
-        <div style="margin-top:1.4rem;display:flex;justify-content:center;">
-          <a onclick="navigate('contact')" class="shiny-wrap"><span class="shiny-inner">Discuss a project</span></a>
         </div>
       </div>
 
-    </div>
-  </section>
-
-  <!-- Work With Me -->
-  <section class="wwm-section">
-    <div style="text-align:center;max-width:640px;margin:0 auto">
-      <div class="section-tag reveal">Work With Me</div>
-      <h2 class="section-title reveal d1">How We Can<br>Collaborate</h2>
-      <p class="section-sub reveal d2">Each engagement is shaped around your context — the people, the space, and the outcome you are designing for.</p>
-    </div>
-    <div class="wwm-grid">
-      <div class="wwm-card reveal d1">
-        <div class="wwm-card-icon">🎙️</div>
-        <h3 class="wwm-card-title">Workshop Facilitation</h3>
-        <p class="wwm-card-body">Immersive group experiences that combine theory, guided listening, and direct perceptual exploration. Designed for retreats, conferences, wellbeing programmes, and cultural events — from two hours to multi-day formats.</p>
+      <div class="whatif-right reveal d3">
+        <p class="highlight">Think of how precise an LLM becomes with the right prompt — consciousness may not be so different.</p>
+        <p>Altered states do not happen by chance. They arise from a delicate interplay between person, environment, expectation, and the prompts that shape awareness&nbsp;;)</p>
       </div>
-      <div class="wwm-card reveal d2">
-        <div class="wwm-card-icon">🔬</div>
-        <h3 class="wwm-card-title">Consultation</h3>
-        <p class="wwm-card-body">Strategic advisory for organisations working with altered states, immersive environments, or sound-based wellbeing. I help you structure your programme, define your sonic protocol, and build consistency into your participant outcomes.</p>
-      </div>
-      <div class="wwm-card reveal d3">
-        <div class="wwm-card-icon">📐</div>
-        <h3 class="wwm-card-title">Protocol Design</h3>
-        <p class="wwm-card-body">Developing bespoke sonic and experiential protocols — including sound selection, sequencing, frequency architecture, and pacing guidelines — grounded in neuroscience and tested in practice.</p>
-      </div>
-      <div class="wwm-card reveal d4">
-        <div class="wwm-card-icon">✦</div>
-        <h3 class="wwm-card-title">Experience Design</h3>
-        <p class="wwm-card-body">End-to-end design of altered state experiences: spatial audio layout, environmental architecture, participant journey mapping, and integration frameworks. For retreat centres, festivals, wellness spaces, and cultural institutions.</p>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:3rem" class="reveal d4">
-      <a onclick="navigate('contact')" class="shiny-wrap" style="display:inline-block"><span class="shiny-inner">Start a conversation</span></a>
     </div>
   </section>
 
@@ -482,40 +547,44 @@
   <div class="page-wrap">
     <div class="research-header">
       <div class="section-tag reveal">Research</div>
-      <h1 class="section-title reveal d1">The Architecture of Acoustic<br><em>States of Consciousness</em></h1>
+      <h1 class="section-title reveal d1">The Architecture of Acoustic<br>States of Consciousness</h1>
       <p class="research-intro reveal d2">
         Altered states of consciousness are not anomalies — they are <strong>core to human cognition, creativity, and transformation</strong>. My research investigates how these states can be intentionally designed through sound, space, and attention. Drawing from neuroscience, ritual studies, and music, I explore how immersive environments modulate perception, reduce cognitive rigidity, deepen emotional processing, and facilitate self-transcendent experience.
       </p>
     </div>
+    <!-- Research image -->
+    <div class="research-img-wrap reveal d2">
+      <img src="images/img-studio-spatial.jpg" alt="Spatial audio studio" class="research-hero-img" onerror="this.parentElement.style.display='none'" />
+    </div>
     <div class="research-grid">
       <div class="r-card reveal d1">
-        <p class="r-card-num">01 — Foundations</p>
-        <h3 class="r-card-title">Quantum<br><em>Mechanics</em></h3>
-        <p class="r-card-body">Exploring quantum coherence in biological systems and its implications for consciousness. The Observer Effect as a framework for intentional listening — how the act of witnessing changes the field you inhabit.</p>
-      </div>
-      <div class="r-card reveal d2">
-        <p class="r-card-num">02 — Tradition</p>
-        <h3 class="r-card-title">Ritual<br><em>Research</em></h3>
-        <p class="r-card-body">Cross-cultural documentation of sound-induced altered states: Shipibo icaros, Mongolian khoomei, Tuvan throat singing, and West African drumming. Forty thousand years of human ceremony as evidence.</p>
-      </div>
-      <div class="r-card reveal d3">
-        <p class="r-card-num">03 — Science</p>
-        <h3 class="r-card-title">Neuroaesthetics<br><em>&amp; Psychology</em></h3>
+        <p class="r-card-num">01 — Science</p>
+        <h3 class="r-card-title">Neuroaesthetics<br>&amp; Psychology</h3>
         <p class="r-card-body">Default mode network suppression during deep listening, psychoacoustic triggers for flow and awe states, and the neuroscience of beauty as a doorway to expanded awareness.</p>
       </div>
       <div class="r-card reveal d2">
+        <p class="r-card-num">02 — Foundations</p>
+        <h3 class="r-card-title">Quantum<br>Mechanics</h3>
+        <p class="r-card-body">Exploring quantum coherence in biological systems and its implications for consciousness. The Observer Effect as a framework for intentional listening — how the act of witnessing changes the field you inhabit.</p>
+      </div>
+      <div class="r-card reveal d3">
+        <p class="r-card-num">03 — Tradition</p>
+        <h3 class="r-card-title">Ritual<br>Research</h3>
+        <p class="r-card-body">Cross-cultural documentation of sound-induced altered states: Shipibo icaros, Mongolian khoomei, Tuvan throat singing, and West African drumming. Forty thousand years of human ceremony as evidence.</p>
+      </div>
+      <div class="r-card reveal d2">
         <p class="r-card-num">04 — Composition</p>
-        <h3 class="r-card-title">Musicology &amp;<br><em>Electronic Music</em></h3>
+        <h3 class="r-card-title">Musicology &amp;<br>Electronic Music</h3>
         <p class="r-card-body">From Pauline Oliveros's Deep Listening to today's immersive electronic composers. How spectral composition and frequency architecture create the conditions for expanded inner states.</p>
       </div>
       <div class="r-card reveal d3">
         <p class="r-card-num">05 — Environment</p>
-        <h3 class="r-card-title">Immersive<br><em>Sound</em></h3>
+        <h3 class="r-card-title">Immersive<br>Sound</h3>
         <p class="r-card-body">Spatial audio design, resonant frequency physics, and the architecture of listening environments. How binaural recording, speaker placement, and acoustic treatment shape the depth of the inner journey.</p>
       </div>
       <div class="r-card reveal d4">
         <p class="r-card-num">06 — Frontier</p>
-        <h3 class="r-card-title">Psychedelic<br><em>Research</em></h3>
+        <h3 class="r-card-title">Psychedelic<br>Research</h3>
         <p class="r-card-body">The role of music in Johns Hopkins and Imperial College psilocybin trials. Non-pharmacological protocols as standalone and complementary practices at the intersection of sound, medicine, and transformation.</p>
       </div>
     </div>
@@ -531,10 +600,12 @@
 <div id="page-about" class="page">
   <div class="page-wrap">
     <div class="about-layout">
-      <div class="about-img-placeholder reveal">[ Photo ]</div>
+      <div class="about-img-wrap reveal">
+        <img src="images/img-viviana.jpg" alt="Viviana Caro" class="about-photo" />
+      </div>
       <div class="about-right">
         <div class="section-tag reveal">About</div>
-        <h1 class="section-title reveal d1">Viviana<br><em>Caro</em></h1>
+        <h1 class="section-title reveal d1">Viviana<br>Caro</h1>
 
         <p class="about-text reveal d2">I am a researcher and consultant working at the intersection of neuroscience, immersive sound, and altered states of consciousness. My work focuses on how experiences can be <strong>designed</strong> — not just facilitated — to guide perception, emotion, and awareness.</p>
 
@@ -548,14 +619,14 @@
 
         <p class="about-text reveal d5">Much of my work unfolds through communal experiences: deep listening sessions, immersive raves, sonic meditations, and participatory sound journeys. My research examines how group synchrony, spatial audio, and multisensory environments support collective transformation and new forms of secular ritual.</p>
 
-        <p class="about-text reveal d5" style="font-style:italic;color:rgba(255,255,255,0.5)">My work ultimately asks: how can we design experiences that expand human perception — safely, intentionally, and meaningfully?</p>
+        <p class="about-text reveal d5" style="color:rgba(255,255,255,0.5)">My work ultimately asks: how can we design experiences that expand human perception — safely, intentionally, and meaningfully?</p>
 
         <div class="about-academic reveal d5">
           <p style="font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:#404040;margin-bottom:1.2rem;margin-top:2.2rem">Academic background</p>
           <ul class="about-degrees">
             <li class="about-degree">
               <span class="deg-title">PhD in Neuroscience, Music &amp; Critical Theory</span>
-              <span class="deg-info">2024–2027 · University of Greenwich · <em>Altered States of Consciousness through Immersive Sound</em></span>
+              <span class="deg-info">2024–2027 · University of Greenwich · Altered States of Consciousness through Immersive Sound</span>
             </li>
             <li class="about-degree">
               <span class="deg-title">MA in Immersive &amp; Spatial Audio Composition</span>
@@ -563,7 +634,7 @@
             </li>
             <li class="about-degree">
               <span class="deg-title">MSc in Psychology of Arts, Neuroaesthetics &amp; Creativity</span>
-              <span class="deg-info">2020 · Goldsmiths, University of London · <em>Language and Music: a common origin</em></span>
+              <span class="deg-info">2020 · Goldsmiths, University of London · Language and Music: a common origin</span>
             </li>
             <li class="about-degree">
               <span class="deg-title">BSc in Cognitive Psychology</span>
@@ -587,53 +658,101 @@
 <div id="page-events" class="page">
   <div class="page-wrap">
     <div class="events-header">
-      <div class="section-tag reveal">Collective Field</div>
-      <h1 class="section-title reveal d1">Public<br><em>Events</em></h1>
-      <p class="section-sub reveal d2">Public events are experimental environments where I explore the impact of sound on perception and collective states. These are not performances in the traditional sense — they are designed experiences.</p>
+      <div class="section-tag reveal">Selected Works</div>
+      <h1 class="section-title reveal d1">Public<br>Events</h1>
+      <p class="section-sub reveal d2">Public events are experimental environments where I explore the impact of sound on perception and collective states. These are not performances — they are designed experiences.</p>
     </div>
-    <div class="event-formats">
-      <div class="fmt-card reveal d1">
-        <div class="event-img-slot">
-          <span class="event-img-label">Photo</span>
-        </div>
-        <div class="fmt-card-body">
-          <h3 class="fmt-title">Experimental Sound Environments</h3>
-          <p class="fmt-body">Intimate gatherings of 10–25 people. A shared sonic space designed to facilitate expanded awareness in community. Set and setting are carefully crafted for each event.</p>
-        </div>
+
+    <!-- ── EVENT: Secular Rituals ── -->
+    <div class="ev-block reveal d1">
+      <div class="ev-imgs ev-imgs-2">
+        <img src="images/img-journey-lying.jpg" alt="Sound journey" class="ev-img" onerror="this.style.display='none'" />
+        <img src="images/img-journey-yellow.jpg" alt="Atmospheric sound experience" class="ev-img" onerror="this.style.display='none'" />
       </div>
-      <div class="fmt-card reveal d2">
-        <div class="event-img-slot">
-          <span class="event-img-label">Photo</span>
-        </div>
-        <div class="fmt-card-body">
-          <h3 class="fmt-title">Spatial Audio Performances</h3>
-          <p class="fmt-body">Larger-format live performances combining spatial audio, live electronics, and guided contemplative listening. The audience is invited not just to hear, but to travel.</p>
-        </div>
-      </div>
-      <div class="fmt-card reveal d3">
-        <div class="event-img-slot">
-          <span class="event-img-label">Photo</span>
-        </div>
-        <div class="fmt-card-body">
-          <h3 class="fmt-title">Research-Based Workshops</h3>
-          <p class="fmt-body">Talks, listening sessions, and collaborative explorations of consciousness through sound — combining theory and direct experience for practitioners and the curious alike.</p>
-        </div>
+      <div class="ev-content">
+        <span class="ev-tag">London</span>
+        <h2 class="ev-title">Secular Rituals for Modern Times</h2>
+        <p class="ev-body">I've hosted a series of events in London exploring contemporary rituals shaped by music, intention, and imagination, using multichannel spatial sound systems.</p>
       </div>
     </div>
-    <!-- Past events gallery -->
-    <div style="margin-bottom:3.5rem">
-      <p style="font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:#404040;margin-bottom:1.5rem;text-align:center">Gallery</p>
-      <div class="events-gallery">
-        <div class="gallery-slot reveal d1"><span class="event-img-label">Photo</span></div>
-        <div class="gallery-slot reveal d2"><span class="event-img-label">Photo</span></div>
-        <div class="gallery-slot reveal d2"><span class="event-img-label">Photo</span></div>
-        <div class="gallery-slot reveal d3"><span class="event-img-label">Photo</span></div>
-        <div class="gallery-slot reveal d3"><span class="event-img-label">Photo</span></div>
-        <div class="gallery-slot reveal d4"><span class="event-img-label">Photo</span></div>
+
+    <!-- ── EVENT: Psychedelic Experience Through Sound ── -->
+    <div class="ev-block ev-block-reverse reveal d1">
+      <div class="ev-imgs ev-imgs-3">
+        <img src="images/img-journey-candles1.jpg" alt="Immersive sound journey" class="ev-img" onerror="this.style.display='none'" />
+        <img src="images/img-journey-candles2.jpg" alt="Candlelit ceremony" class="ev-img" onerror="this.style.display='none'" />
+        <img src="images/img-event-red-walking.jpg" alt="Red-lit experience space" class="ev-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="ev-content">
+        <span class="ev-tag">Edge City Patagonia</span>
+        <h2 class="ev-title">Psychedelic Experience Through Sound</h2>
+        <p class="ev-body">As part of the pop-up city Edge City Patagonia, I led a series of immersive sonic experiences exploring how sound and guided imagery can evoke psychedelic states.</p>
       </div>
     </div>
-    <div class="upcoming-block reveal d3">
-      <h3>Upcoming Dates</h3>
+
+    <!-- ── EVENT: Sonic Provocations ── -->
+    <div class="ev-block reveal d1">
+      <div class="ev-imgs ev-imgs-2">
+        <img src="images/img-panel-forest.jpg" alt="Panel discussion at Houghton Festival" class="ev-img" onerror="this.style.display='none'" />
+        <img src="images/img-forest-audience.jpg" alt="Forest audience" class="ev-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="ev-content">
+        <span class="ev-tag">Festivals &amp; Cultural Institutions</span>
+        <h2 class="ev-title">Sonic Provocations</h2>
+        <p class="ev-body">I collaborate with festivals and cultural institutions to lead deep listening experiences and convene conversations on music, wellbeing, and altered states of consciousness. At Houghton Festival, I curated a series of dialogues and listening-led gatherings with Reggie Watts, Safiyyah Nawaz, Nik Bärtsch, Al Wootton, and Daniela Huerta, examining how sound shapes perception, imagination, and collective states.</p>
+      </div>
+    </div>
+
+    <!-- ── EVENT: Public Speaking + Workshops ── -->
+    <div class="ev-block ev-block-reverse reveal d1">
+      <div class="ev-imgs ev-imgs-3">
+        <img src="images/img-resonance-panel.jpg" alt="Resonance event" class="ev-img" onerror="this.style.display='none'" />
+        <img src="images/img-workshop-circle.jpg" alt="Workshop facilitation" class="ev-img" onerror="this.style.display='none'" />
+        <img src="images/img-collage.jpg" alt="Events collage" class="ev-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="ev-content">
+        <span class="ev-tag">Talks &amp; Workshops</span>
+        <h2 class="ev-title">Public Speaking &amp; Workshops</h2>
+        <p class="ev-body">I'm regularly invited to give talks, join panel discussions, collaborate with artists, and facilitate workshops on imagination, neuroaesthetics, immersive sound, collective experiences, AI, and altered states of consciousness.</p>
+        <ul class="ev-list">
+          <li>Workshop on Active Imagination</li>
+          <li>The Psychological Power of Art</li>
+          <li>Resonance</li>
+          <li>Engineering Sovereignty in the Age of Networked Consciousness</li>
+          <li>…and others</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── EVENT: Tr▲nscnd ── -->
+    <div class="ev-block reveal d1">
+      <div class="ev-imgs ev-imgs-2">
+        <img src="images/img-transcnd-poster.jpg" alt="Tr▲nscnd Festival poster" class="ev-img ev-img-poster" onerror="this.style.display='none'" />
+        <img src="images/img-club-dancing.jpg" alt="Immersive dance event" class="ev-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="ev-content">
+        <span class="ev-tag">Edge City Patagonia · 2025</span>
+        <h2 class="ev-title">Tr▲nscnd</h2>
+        <p class="ev-body">I created Tr▲nscnd, an 8-hour immersive sound-and-movement journey crafted to guide participants into expanded states of consciousness. Its first edition unfolded at Edge City Patagonia in 2025.</p>
+      </div>
+    </div>
+
+    <!-- ── EVENT: Art-Science Performances ── -->
+    <div class="ev-block ev-block-reverse reveal d1">
+      <div class="ev-imgs ev-imgs-2">
+        <img src="images/img-headphones.jpg" alt="Immersive headphone experience" class="ev-img" onerror="this.style.display='none'" />
+        <img src="images/img-studio-spatial.jpg" alt="Spatial audio studio" class="ev-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="ev-content">
+        <span class="ev-tag">Performances &amp; Collaborations</span>
+        <h2 class="ev-title">Art-Science Performances</h2>
+        <p class="ev-body">I create and perform in art-science contexts — blending live electronics, modular synthesis, field recordings, and AI to produce immersive soundscapes that sit at the boundary of research and experience.</p>
+      </div>
+    </div>
+
+    <!-- ── Notify ── -->
+    <div class="upcoming-block reveal d3" style="margin-top:3rem">
+      <h3>Stay in the loop</h3>
       <p>Events are announced via newsletter and social media.<br>Leave your email and I'll notify you directly.</p>
       <form id="notifyForm" class="subscribe-row">
         <input type="email" id="notify-email" name="email" placeholder="your@email.com" required data-fs-field />
@@ -658,65 +777,53 @@
 </div>
 
 <!-- ════════════════════════════════
-     CONSULTANCY
+     WORK WITH ME
 ════════════════════════════════ -->
-<div id="page-consultancy" class="page">
+<div id="page-wwm" class="page">
   <div class="page-wrap">
     <div class="consult-hero">
       <div class="section-tag reveal">Neuroaesthetics</div>
-      <h1 class="section-title reveal d1">Consulting for Altered State<br><em>Experience Design</em></h1>
+      <h1 class="section-title reveal d1">Consulting for Altered State<br>Experience Design</h1>
       <p class="section-sub reveal d2">I work with organisations designing experiences that shift consciousness — from psychedelic retreats to immersive cultural environments. My role is to help structure these experiences so they become safer, more consistent, and more impactful.</p>
     </div>
-    <div class="consult-grid">
-      <div class="consult-card reveal d1">
-        <div class="consult-card-icon">🌀</div>
-        <h3 class="consult-card-title">Set &amp; Setting<br><em>Architecture</em></h3>
-        <p class="consult-card-body">Structuring the environmental and psychological conditions that shape altered states, including space, sequencing, participant flow, and transitions.</p>
+    <div class="wwm-grid" style="margin-top:3rem">
+      <div class="wwm-card reveal d1">
+        <div class="wwm-card-icon">🎙️</div>
+        <h3 class="wwm-card-title">Workshop Facilitation</h3>
+        <p class="wwm-card-body">Immersive group experiences that combine theory, guided listening, and direct perceptual exploration. Designed for retreats, conferences, wellbeing programmes, and cultural events — from two hours to multi-day formats.</p>
       </div>
-      <div class="consult-card reveal d2">
-        <div class="consult-card-icon">🔊</div>
-        <h3 class="consult-card-title">Sonic Protocol<br><em>Design</em></h3>
-        <p class="consult-card-body">Designing the temporal structure of sound across an experience — from onset to peak to integration — to support emotional regulation, depth, and coherence.</p>
+      <div class="wwm-card reveal d2">
+        <div class="wwm-card-icon">🔬</div>
+        <h3 class="wwm-card-title">Consultation</h3>
+        <p class="wwm-card-body">Strategic advisory for organisations working with altered states, immersive environments, or sound-based wellbeing. I help you structure your programme, define your sonic protocol, and build consistency into your participant outcomes.</p>
       </div>
-      <div class="consult-card reveal d2">
-        <div class="consult-card-icon">🛡️</div>
-        <h3 class="consult-card-title">Experience<br><em>Sequencing</em></h3>
-        <p class="consult-card-body">Designing how an experience unfolds over time — including pacing, transitions, emotional phases, and the arc of return.</p>
+      <div class="wwm-card reveal d3">
+        <div class="wwm-card-icon">📐</div>
+        <h3 class="wwm-card-title">Protocol Design</h3>
+        <p class="wwm-card-body">Developing bespoke sonic and experiential protocols — including sound selection, sequencing, frequency architecture, and pacing guidelines — grounded in neuroscience and tested in practice.</p>
       </div>
-      <div class="consult-card reveal d3">
-        <div class="consult-card-icon">🎵</div>
-        <h3 class="consult-card-title">Integration<br><em>Frameworks</em></h3>
-        <p class="consult-card-body">Supporting the transition from experience to meaning — helping participants retain, process, and apply insights beyond the event itself.</p>
-      </div>
-      <div class="consult-card reveal d3">
-        <div class="consult-card-icon">👂</div>
-        <h3 class="consult-card-title">Immersive Audio<br><em>Strategy</em></h3>
-        <p class="consult-card-body">Advising on spatial sound systems, acoustic design, and how immersive audio technologies can deepen experience without overwhelming it.</p>
-      </div>
-      <div class="consult-card reveal d4">
-        <div class="consult-card-icon">🏛️</div>
-        <h3 class="consult-card-title">Research &amp; Institutional<br><em>Collaboration</em></h3>
-        <p class="consult-card-body">Working with universities, clinics, and cultural organisations to develop new approaches to altered state design grounded in both research and practice.</p>
+      <div class="wwm-card reveal d4">
+        <div class="wwm-card-icon">✦</div>
+        <h3 class="wwm-card-title">Experience Design</h3>
+        <p class="wwm-card-body">End-to-end design of altered state experiences: spatial audio layout, environmental architecture, participant journey mapping, and integration frameworks. For retreat centres, festivals, wellness spaces, and cultural institutions.</p>
       </div>
     </div>
-    <div style="margin-bottom:3rem" class="reveal d4">
+    <div style="margin-top:3.5rem;margin-bottom:3rem" class="reveal d4">
       <p style="font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:#404040;margin-bottom:1.2rem;text-align:center">Who I work with</p>
-      <div class="about-degrees" style="max-width:760px;margin:0 auto;">
-        <div class="about-degree"><span class="deg-title">Psychedelic retreat centres</span></div>
-        <div class="about-degree"><span class="deg-title">Mental health and wellness clinics</span></div>
-        <div class="about-degree"><span class="deg-title">Wellness retreats</span></div>
-        <div class="about-degree"><span class="deg-title">Pop up cities</span></div>
-        <div class="about-degree"><span class="deg-title">Immersive experience studios</span></div>
-        <div class="about-degree"><span class="deg-title">Cultural institutions and festivals</span></div>
-        <div class="about-degree"><span class="deg-title">Research labs and universities</span></div>
+      <div class="about-degrees" style="max-width:560px;margin:0 auto;">
+        <div class="about-degree" style="text-align:center;justify-content:center"><span class="deg-title">Psychedelic and wellness retreat centres</span></div>
+        <div class="about-degree" style="text-align:center;justify-content:center"><span class="deg-title">Mental health and wellness clinics</span></div>
+        <div class="about-degree" style="text-align:center;justify-content:center"><span class="deg-title">Immersive experience studios</span></div>
+        <div class="about-degree" style="text-align:center;justify-content:center"><span class="deg-title">Corporate and cultural institutions</span></div>
+        <div class="about-degree" style="text-align:center;justify-content:center"><span class="deg-title">Pop up cities and festivals</span></div>
+        <div class="about-degree" style="text-align:center;justify-content:center"><span class="deg-title">Research labs and universities</span></div>
       </div>
     </div>
     <div class="consult-cta reveal d4">
-      <h3>Let's build something meaningful</h3>
-      <p>If you are working with altered states, immersive sound, or experience design — and want to approach them with greater structure and precision, I’d be interested to hear about your work.</p>
-      <div class="cta-row">
-        <a onclick="navigate('contact')" class="shiny-wrap"><span class="shiny-inner">Start a conversation</span></a>
-        <a onclick="navigate('research')" class="btn-ghost">Explore the research</a>
+      <h3>Let’s build something meaningful</h3>
+      <div class="cta-row" style="margin-top:1.8rem">
+        <a data-nav="contact" class="shiny-wrap" style="cursor:pointer"><span class="shiny-inner">Start a conversation</span></a>
+        <a data-nav="research" class="btn-ghost" style="cursor:pointer">Explore the research</a>
       </div>
     </div>
   </div>
@@ -729,14 +836,14 @@
   <div class="page-wrap-narrow">
     <div class="contact-header">
       <div class="section-tag reveal">Connect</div>
-      <h1 class="section-title reveal d1">Let's have a<br><em>conversation</em></h1>
+      <h1 class="section-title reveal d1">Let's have a<br>conversation</h1>
       <p class="section-sub reveal d2">If you are working on a project involving altered states, immersive sound, or experiential design — feel free to reach out.</p>
     </div>
     <div class="contact-form-wrap reveal d2">
       <div data-fs-success style="display:none;text-align:center;padding:2.5rem 1.5rem">
         <p style="font-size:1.5rem;margin-bottom:.8rem">✦</p>
-        <p style="font-family:var(--serif);font-size:1.5rem;font-style:italic;margin-bottom:1rem;letter-spacing:-.02em">Message received</p>
-        <p style="font-size:.95rem;font-weight:300;color:var(--neutral);line-height:1.75;max-width:420px;margin:0 auto">Thanks — I'll try to get back to you within 48 hours. If you don't hear from me, please send me an email directly to <a href="mailto:anaivivcaro@gmail.com" style="color:#a78bfa;text-decoration:underline;text-underline-offset:3px">anaivivcaro@gmail.com</a> — thanks!</p>
+        <p style="font-family:var(--serif);font-size:1.5rem;font-style:normal;margin-bottom:1rem;letter-spacing:-.02em">Your message was sent</p>
+        <p style="font-size:.95rem;font-weight:300;color:var(--neutral);line-height:1.75;max-width:420px;margin:0 auto">I'll try to respond within 48 hours. If you don't hear from me, please send me an email to <a href="mailto:anaivivcaro@gmail.com" style="color:#a78bfa;text-decoration:underline;text-underline-offset:3px">anaivivcaro@gmail.com</a></p>
       </div>
       <div data-fs-error style="display:none;color:#f87171;font-size:.85rem;margin-bottom:1rem;padding:.75rem 1rem;border:1px solid rgba(248,113,113,.2);border-radius:10px;background:rgba(248,113,113,.04)"></div>
       <form id="contactForm">
@@ -769,15 +876,46 @@
           <span data-fs-error="message" style="font-size:.8rem;color:#f87171;display:block;margin-top:.3rem"></span>
         </div>
         <div class="form-submit">
-          <button type="submit" class="shiny-wrap" data-fs-submit-btn><span class="shiny-inner" id="submitLabel">Send message</span></button>
+          <button type="submit" class="shiny-wrap" id="contactSubmitBtn"><span class="shiny-inner" id="submitLabel">Send message</span></button>
         </div>
+        <div id="contactError" style="display:none;color:#f87171;font-size:.85rem;margin-top:1rem;padding:.75rem 1rem;border:1px solid rgba(248,113,113,.2);border-radius:10px;background:rgba(248,113,113,.04);text-align:center">Something went wrong — please try again or email me directly.</div>
       </form>
     </div>
     <script>
-      window.formspree = window.formspree || function(){(formspree.q=formspree.q||[]).push(arguments)};
-      formspree('initForm',{formElement:'#contactForm',formId:'xeepbpnp'});
+      (function(){
+        var form = document.getElementById('contactForm');
+        var successDiv = document.querySelector('#page-contact [data-fs-success]');
+        var errorDiv   = document.getElementById('contactError');
+        var submitBtn  = document.getElementById('contactSubmitBtn');
+        var label      = document.getElementById('submitLabel');
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          label.textContent = 'Sending…';
+          submitBtn.disabled = true;
+          errorDiv.style.display = 'none';
+          var data = new FormData(form);
+          fetch('https://formspree.io/f/xeepbpnp', {
+            method: 'POST',
+            body: data,
+            headers: { 'Accept': 'application/json' }
+          }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, body:j}; }); })
+          .then(function(res){
+            if(res.ok){
+              form.style.display = 'none';
+              successDiv.style.display = 'block';
+            } else {
+              label.textContent = 'Send message';
+              submitBtn.disabled = false;
+              errorDiv.style.display = 'block';
+            }
+          }).catch(function(){
+            label.textContent = 'Send message';
+            submitBtn.disabled = false;
+            errorDiv.style.display = 'block';
+          });
+        });
+      })();
     </script>
-    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
   </div>
 </div>
 
@@ -850,6 +988,17 @@
     if (history.length > 1) { history.back(); }
     else { navigate('home'); }
   }
+  function navigateWWM() { navigate('wwm'); }
+  /* expose globally so onclick="" attributes always find them */
+  window.navigate = navigate;
+  window.navigateWWM = navigateWWM;
+  window.historyBack = historyBack;
+
+  /* delegated handler for data-nav buttons — catches ALL pages including consultancy */
+  document.addEventListener('click', function(e) {
+    var el = e.target.closest('[data-nav]');
+    if (el) { e.preventDefault(); navigate(el.dataset.nav); }
+  });
 
   /* ── FAB visibility ── */
   const fabTop  = document.getElementById('fabTop');
@@ -897,6 +1046,81 @@
     ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
     requestAnimationFrame(raf);
   })();
+  /* ── Cymatic animation (organic / painterly) ── */
+  (function() {
+    const c = document.getElementById('cymaticCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const S = 500;
+    c.width = c.height = S;
+    const cx = S/2, cy = S/2;
+    let t = 0;
+
+    /* off-screen buffer so we can blur without accumulation artifacts */
+    const buf = document.createElement('canvas');
+    buf.width = buf.height = S;
+    const bx = buf.getContext('2d');
+
+    function frame() {
+      bx.clearRect(0, 0, S, S);
+
+      /* 7 loose, slow-moving rings — lower n/m = softer curves */
+      for (let ring = 1; ring <= 7; ring++) {
+        const baseR = ring * S * 0.057;
+        const n = ring + 1;                          // fewer lobes = more organic
+        const m = ring;
+        const amp = S * 0.028 * (1.3 - ring * 0.07);
+        const spd = 0.14 + ring * 0.025;             // slower drift
+
+        bx.beginPath();
+        const steps = 480;
+        for (let i = 0; i <= steps; i++) {
+          const theta = (i / steps) * Math.PI * 2;
+          const r = baseR
+            + amp       * Math.sin(n * theta + t * spd)
+            + amp * 0.4 * Math.cos(m * theta - t * spd * 0.6)
+            + amp * 0.2 * Math.sin((n + m) * 0.4 * theta + t * 0.09);
+          const x = cx + r * Math.cos(theta);
+          const y = cy + r * Math.sin(theta);
+          i === 0 ? bx.moveTo(x, y) : bx.lineTo(x, y);
+        }
+        bx.closePath();
+
+        /* very faint — organic watercolour feel */
+        const a = 0.03 + 0.06 * (ring / 7);
+        bx.strokeStyle = ring % 3 === 0
+          ? `rgba(6,182,212,${a})`
+          : ring % 3 === 1
+          ? `rgba(139,92,246,${a + 0.02})`
+          : `rgba(16,185,129,${a})`;
+        bx.lineWidth = 1.6 + ring * 0.3;   // thicker = softer after blur
+        bx.stroke();
+      }
+
+      /* soft central glow */
+      const pr = S * 0.07 + S * 0.02 * Math.sin(t * 0.9);
+      const g = bx.createRadialGradient(cx, cy, 0, cx, cy, pr);
+      g.addColorStop(0, `rgba(139,92,246,${0.18 + 0.08 * Math.sin(t * 0.7)})`);
+      g.addColorStop(1, 'rgba(139,92,246,0)');
+      bx.fillStyle = g;
+      bx.beginPath(); bx.arc(cx, cy, pr, 0, Math.PI * 2); bx.fill();
+
+      /* composite blurred buffer onto main canvas for the "undefined" look */
+      ctx.clearRect(0, 0, S, S);
+      ctx.filter = 'blur(4px)';
+      ctx.drawImage(buf, 0, 0);
+      ctx.filter = 'none';
+      /* layer again unblurred at low opacity to add just a trace of edge */
+      ctx.globalAlpha = 0.25;
+      ctx.drawImage(buf, 0, 0);
+      ctx.globalAlpha = 1;
+
+      t += 0.007;   // very slow drift
+      requestAnimationFrame(frame);
+    }
+    frame();
+  })();
+
   document.querySelectorAll('a, button, .r-card, .sess-card, .fmt-card, .consult-card').forEach(el => {
     el.addEventListener('mouseenter', () => {
       cursor.style.transform = 'translate(-50%,-50%) scale(2.2)';
